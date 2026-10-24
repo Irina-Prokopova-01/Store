@@ -8,6 +8,23 @@ const wrapper = document.querySelector('.wrapper')
 const basketProductTemplate = document.querySelector('#basket__product')
 const basketProductsConteiner = document.querySelector('.basket__products')
 
+const basketProducts = [];
+
+function basketProductsPush(product) {
+    if (product === null) {
+        return false
+        }
+
+    const intro = basketProducts.find(p => p._id === product._id)
+    if (intro) {
+        console.log('Уже есть в корзине')
+        return false
+    }
+
+    basketProducts.push(product);  
+    console.log('Basket:', basketProducts)
+    return true
+}
 
 function getProducts() {
     //api запрос
@@ -17,6 +34,11 @@ function getProducts() {
 }
 
 function renderBasketProduct(product) {
+
+    const add = basketProductsPush(product)
+    if (add === false) { 
+        return
+    }
 
     const clone = basketProductTemplate.content.cloneNode(true).querySelector('.basket__product')
     clone.querySelector('.basket__product__price span').textContent = product.price
@@ -52,5 +74,6 @@ btnBasketOpen.addEventListener('click', () => {
     wrapper.classList.toggle('wrapper_basket_open')
 
 })
+
 
 
