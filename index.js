@@ -2,12 +2,25 @@ import { products } from "./products.js";
 
 const templateProductCard = document.querySelector('#product')
 const contenerProductCard = document.querySelector('.products')
+const btnBasketOpen = document.querySelector('.basket_btn')
+const basket = document.querySelector('.basket')
+const wrapper = document.querySelector('.wrapper')
+const basketProductTemplate = document.querySelector('#basket__product')
+const basketProductsConteiner = document.querySelector('.basket__products')
 
 function getProducts() {
     //api запрос
 
     //
     return products
+}
+
+function renderBasketProduct(product) {
+    const clone = basketProductTemplate.content.cloneNode(true).querySelector('.basket__product')
+    basketProductsConteiner.append(clone)
+
+    const btnDelete = clone.querySelector('.basket__product__delete_btn')
+    btnDelete.addEventListener('click', () => clone.remove())
 }
 
 function renderProductCard(product) {
@@ -18,41 +31,20 @@ function renderProductCard(product) {
     contenerProductCard.append(clone)
 
     const btn = clone.querySelector('.add_to_cart_btn')
-    btn.dataset.id = product._id
+    btn.addEventListener('click', () => renderBasketProduct(product))
 }
 
 function init() {
     const productsList = getProducts()
-    const productItem = productsList.forEach(renderProductCard)
-
-    const btns = document.querySelectorAll('.add_to_cart_btn')
-    
-    btns.forEach(btn => {
-        btn.addEventListener('click', (event) => {
-            const productID = btn.dataset.id
-
-            const product = products.find(product => product._id === productID)
-
-            console.log(product)
-        })
-
-    })
-
-
-    // contenerProductCard.addEventListener('click', (event) => {
-    //     const button = event.target.closest('.add_to_cart_btn')
-    //     if (button) {
-    //         const productId = button.dataset.id
-    //         const product = products.find(product=> product._id === productId)
-
-    //         console.log(product)
-
-    //     }
-
-    // })
-
+    productsList.forEach(renderProductCard)
 }
 
 init()
+
+btnBasketOpen.addEventListener('click', () => {
+    basket.classList.toggle('basket-open')
+    wrapper.classList.toggle('wrapper_basket_open')
+
+})
 
 

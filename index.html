@@ -9,56 +9,125 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="header content-section">
-  <nav class="header__menu">
-    <ul class="header__link-list">
-      <li class="header__link-list-item">
-        <a class='header__menu-link' href="">Контакты</a>
-      </li>
-      <li class="header__link-list-item">
-        <a class='header__menu-link' href="">Доставка</a>
-      </li>
-      <li class="header__link-list-item">
-        <a class='header__menu-link' href="">Рецепты</a>
-      </li>
-    </ul>
-  </nav>
-  <a class="header__logo" target="_blank" rel="noopener">
-    <img 
-      class="header__logo-image"
-      src="./img/logo_fish.png"
-      alt="Логоти с изображением рыбки"
-    />
-  </a>
-  <div class="header__basket">
-    <a class='' href="">Акция</a>
-    <button class="basket basket__on" aria-label="Корзина" type="button">
-      <img 
-        class="basket__item"           
-        src="img/bascket.svg" 
-        alt="Корзина с товарами"
-      />
-      <span>0</span>
-    </button>
-  </div>
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal_overlay">
-      
+  <div class="wrapper">
+    <header class="header content-section">
+      <nav class="header__menu">
+        <ul class="header__link-list">
+          <li class="header__link-list-item">
+            <a class='header__menu-link' href="">Контакты</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='header__menu-link' href="">Доставка</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='header__menu-link' href="">Рецепты</a>
+          </li>
+        </ul>
+      </nav>
+      <a class="header__logo" target="_blank" rel="noopener">
+        <img 
+          class="header__logo-image"
+          src="./img/logo_fish.png"
+          alt="Логоти с изображением рыбки"
+        />
+      </a>
+      <div class="header__basket">
+        <a class='' href="">Акция</a>
+        <button class="basket_btn basket__on" aria-label="Корзина" type="button">
+          <img 
+            class="basket__item"           
+            src="img/bascket.svg" 
+            alt="Корзина с товарами"
+          />
+          <span>0</span>
+        </button>
+      </div>
+    </header>
 
+    <div class="content-section">
+    <div class="catalog">
+      <span>КАТАЛОГ</span>
+      <img 
+        class="catalog__menu-img" 
+        src="./img/menu-icon.png" 
+        alt="Стрелка раскрывающегося меню"
+        >
+      </div>
     </div>
+    <main class='content-section'>
+      <div class="products"></div>
+    </main>
+
+    <footer class="footer content-section">
+      <address class="address header__address">
+        <a href="">
+          +7(968)577-31-34
+        </a>
+        <a href="">
+          г. Истра ул. Московская, 9
+        </a>
+        <a href="">
+          info@sobaka.ge
+        </a>
+        <ul class="header__social-link-list">
+          <li>
+            <a class="header__social-link" href="#" target="_blank" rel="noopener">
+              <img
+              class="header__social-icon"
+              src="./img/contact.jpg"
+              alt="Иконка Контакт"
+              />
+            </a>
+          </li>
+          <li>
+            <a class="header__social-link" href="#" target="_blank" rel="noopener">
+              <img
+              class="header__social-icon"
+              src="./img/instagram.jpg"
+              alt="Иконка инстаграм"
+              />
+            </a>
+          </li>
+          <li>
+            <a class="header__social-link" href="#" target="_blank" rel="noopener">
+              <img
+              class="header__social-icon"
+              src="./img/telegram.png"
+              alt="Иконка телеграм"
+              />
+            </a>
+          </li>
+        </ul>
+      </address>
+    </footer>
   </div>
-</header>
-<div class="content-section">
-  <div class="catalog">
-    <span>КАТАЛОГ</span>
-    <img 
-      class="catalog__menu-img" 
-      src="./img/menu-icon.png" 
-      alt="Стрелка раскрывающегося меню"
-    >
+
+<section class="basket">
+  <div class="basket__products">
+    <template id="basket__product">
+      <div class="basket__product">
+        <p class="basket__product__name">
+          Наименование товара
+        </p>
+        <p class="basket__product__price">
+          <span>6000</span>&#8381
+        </p>
+        <button class="basket__product__delete_btn">
+          <img src="./img/x.svg" alt="">
+
+        </button>
+      </div>
+    </template>
+
   </div>
-</div>
-<main class='content-section'>
+  <div class="basket__options">
+    <p>Всего: <span>3000</span>&#8381</p>
+    <button class="basket__order-btn">Оформить заказ</button>
+  </div>
+
+</section>
+
+  
   <template id="product">
     <div class="product">
       <div class="product_image">
@@ -73,51 +142,7 @@
       <button class="add_to_cart_btn" type="button">Add to cart</button>
     </div>
   </template>
-  <div class="products"></div>
-</main>
 <script type="module" src="index.js"></script>
 </body>
-<footer class="footer content-section">
-   <address class="address header__address">
-    <a href="">
-      +7(968)577-31-34
-    </a>
-    <a href="">
-      г. Истра ул. Московская, 9
-    </a>
-    <a href="">
-      info@sobaka.ge
-    </a>
-    <ul class="header__social-link-list">
-      <li>
-        <a class="header__social-link" href="#" target="_blank" rel="noopener">
-          <img
-            class="header__social-icon"
-            src="./img/contact.jpg"
-            alt="Иконка Контакт"
-          />
-        </a>
-      </li>
-      <li>
-        <a class="header__social-link" href="#" target="_blank" rel="noopener">
-          <img
-            class="header__social-icon"
-            src="./img/instagram.jpg"
-            alt="Иконка инстаграм"
-          />
-        </a>
-      </li>
-      <li>
-        <a class="header__social-link" href="#" target="_blank" rel="noopener">
-          <img
-            class="header__social-icon"
-            src="./img/telegram.png"
-            alt="Иконка телеграм"
-          />
-        </a>
-      </li>
-    </ul>
-  </address>
-</footer>
 
 </html>
