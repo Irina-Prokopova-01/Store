@@ -9,7 +9,7 @@ export const products = [
         _id: '2',
         name: 'КРЕВЕТКИ',
         price: 400,
-        img: "./img/shrimp.jpg"
+        img: "./img/shrimp.jpeg"
     }
 
 ]

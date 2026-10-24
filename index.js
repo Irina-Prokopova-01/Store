@@ -8,6 +8,7 @@ const wrapper = document.querySelector('.wrapper')
 const basketProductTemplate = document.querySelector('#basket__product')
 const basketProductsConteiner = document.querySelector('.basket__products')
 
+
 function getProducts() {
     //api запрос
 
@@ -16,12 +17,17 @@ function getProducts() {
 }
 
 function renderBasketProduct(product) {
+
     const clone = basketProductTemplate.content.cloneNode(true).querySelector('.basket__product')
+    clone.querySelector('.basket__product__price span').textContent = product.price
+    clone.querySelector('.basket__product__name').textContent = product.name
     basketProductsConteiner.append(clone)
 
     const btnDelete = clone.querySelector('.basket__product__delete_btn')
     btnDelete.addEventListener('click', () => clone.remove())
 }
+
+
 
 function renderProductCard(product) {
     const clone = templateProductCard.content.cloneNode(true).querySelector('.product')
