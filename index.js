@@ -74,6 +74,3 @@ btnBasketOpen.addEventListener('click', () => {
     wrapper.classList.toggle('wrapper_basket_open')
 
 })
-
-
-
