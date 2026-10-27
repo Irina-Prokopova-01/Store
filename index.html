@@ -11,7 +11,18 @@
 <body>
   <div class="wrapper">
     <header class="header content-section">
-      <nav class="header__menu">
+      <div class='burger__menu'>
+        <button     
+          class="burger__menu_btn"
+          type="button"
+          aria-label="Меню">
+          <img 
+            class="burger__menu-img"
+            src="./img/menu.svg" alt=""
+          >
+        </button>
+      </div>
+      <nav class="header__menu" id="header__menu">
         <ul class="header__link-list">
           <li class="header__link-list-item">
             <a class='header__menu-link' href="">Контакты</a>
@@ -32,7 +43,12 @@
         />
       </a>
       <div class="header__basket">
-        <a class='' href="">Акция</a>
+        <div class="header__basket-promo">
+              <a class='header__basket-text' href="">
+                  <span class="header__basket-span">акция</span>
+                  <span class="header__basket-span">-30%</span>
+              </a>
+        </div>
         <button class="basket_btn basket__on" aria-label="Корзина" type="button">
           <img 
             class="basket__item"           

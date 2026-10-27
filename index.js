@@ -7,11 +7,13 @@ const basket = document.querySelector('.basket')
 const wrapper = document.querySelector('.wrapper')
 const basketProductTemplate = document.querySelector('#basket__product')
 const basketProductsConteiner = document.querySelector('.basket__products')
+const burgerMenuOpen = document.querySelector('.burger__menu_btn')
+const headerMenu = document.querySelector('.header__menu');
 
 const basketProducts = [];
 
 function basketProductsPush(product) {
-    if (product === null) {
+    if (!product) {
         return false
         }
 
@@ -26,6 +28,8 @@ function basketProductsPush(product) {
     return true
 }
 
+
+
 function getProducts() {
     //api запрос
 
@@ -34,6 +38,8 @@ function getProducts() {
 }
 
 function renderBasketProduct(product) {
+
+    console.log('Это корзина', basketProducts)
 
     const add = basketProductsPush(product)
     if (add === false) { 
@@ -74,3 +80,10 @@ btnBasketOpen.addEventListener('click', () => {
     wrapper.classList.toggle('wrapper_basket_open')
 
 })
+
+burgerMenuOpen.addEventListener('click', () => {
+    headerMenu.classList.toggle('header__menu-open')
+})
+
+
+
