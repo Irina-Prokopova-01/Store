@@ -30,10 +30,14 @@ body {
     flex-direction: column;
     gap: 30px;
     color: #333;
-    font-size: 16px;
+    font-size: 12px;
     font-weight: 700;
     margin: 0 20px;
 
+}
+
+button{
+    cursor: pointer;
 }
 
 .wrapper{
@@ -229,6 +233,15 @@ div.burger__menu{
     border-radius: 8px;
     padding: 10px;
     font-weight: 700;
+    min-width: 0;
+    flex: 1;
+}
+
+.product__name{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
 }
 
 
@@ -244,10 +257,11 @@ div.burger__menu{
     position: fixed;
     top: 5px;
     bottom: 5px;
-    right: -100%;
+    right: -150%;
     border: 2px solid silver;
     border-radius: 8px;
-    background: #e05338;
+    /* background: #e05338; */
+    background: #fff;
     transition: 0.5s;
 }
 
@@ -259,6 +273,46 @@ div.burger__menu{
     flex: 1;
     overflow-y: scroll;
     padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.basket__product{
+    display: flex;
+    justify-content: space-between;
+    max-height: 30px;
+    gap: 10px;
+}
+
+.basket__product_el{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+    /* padding: 10px 0 10px 0; */
+
+}
+
+.basket__product__name{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.basket__product__img{
+    display: flex;
+    gap: 20px;
+    max-height: 50px;
+    gap: clamp(60px, 2vw, 120px);
+}
+
+.basket__product__img_el{
+    border: 2px solid silver;
+    border-radius: 8px;
 
 }
 
@@ -269,9 +323,58 @@ div.burger__menu{
 
 }
 
+.basket__product__delete_btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: #fff;
+    border: #fff;
+}
 
+.basket__product__delete_btn_img {
+    width: 15px;
+    height: 15px;;
+}
+
+.basket__product__count_style{
+    background: #fff;
+    border: 1px solid #6c6c6e;
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.basket__order_el-btn{
+    max-width: 150px;
+    background-color: #e05338;
+    border: 0;
+    border-radius: 30px;
+    padding: 10px;
+
+}
+
+.basket__order-btns{
+    display: flex;
+    justify-content: space-between;
+}
+
+.basket__total{
+    margin-bottom: 20px;
+}
+
+.basket__total span{
+    font-weight: 700;
+    font-size: 16px;
+}
 
 @media (max-width: 1024px) {
+
     .products {
     display: grid;
     grid-template-columns: 1fr;
@@ -370,6 +473,7 @@ div.burger__menu{
 
     .basket{
     width: 630px;
+
     } 
 
     .header__menu {
@@ -379,6 +483,32 @@ div.burger__menu{
     .header__basket{
     gap: 0;
     }
+
+    .basket__product{
+    display: flex;
+    justify-content: space-between;
+    max-height: 50px;
+    gap: clamp(20px, 2vw, 120px);
+
+
+}
+
+.basket__product__img{
+    display: flex;
+    gap: 20px;
+    max-height: 50px;
+    gap: clamp(60px, 2vw, 120px);
+
+}
+
+.basket__product_el{
+    /* display: flex;
+    justify-content: end;
+    gap: 20px; */
+    padding: 20px 0 20px 0;
+
+}
+
 
 }
 

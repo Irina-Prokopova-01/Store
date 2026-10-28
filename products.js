@@ -1,7 +1,7 @@
 export const products = [
     {
         _id: '1',
-        name: 'РЫБА',
+        name: 'РЫБА hgjhgjhgjgjgjgjkgjkgjghjhggfcfgfgdgf gjgjgkgkgk jdcjkwkvjhskvhkd jhdvjkgkjfgh hdkfhvkjhkf',
         price: 300,
         img: "./img/fish.jpg"
     },

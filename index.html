@@ -122,23 +122,50 @@
   <div class="basket__products">
     <template id="basket__product">
       <div class="basket__product">
-        <p class="basket__product__name">
-          Наименование товара
-        </p>
-        <p class="basket__product__price">
-          <span>6000</span>&#8381
-        </p>
-        <button class="basket__product__delete_btn">
-          <img src="./img/x.svg" alt="">
+        <div class="basket__product__img">
+            <img 
+              class="basket__product__img_el"
+              src="./img/shrimp.jpg" 
+              alt="">
 
-        </button>
+        </div>
+        <div class="basket__product_el">
+          <p class="basket__product__name">
+            Наименование товара
+          </p>
+        </div>
+        <div class="basket__product_el">
+          <p class="basket__product__price">
+            <span>6000</span>&#8381
+          </p>
+          <div class="basket__product__count">
+            <button class="basket__product__count_style bascket__product__btn_minus"> - </button>
+            <span class="basket__product__count_num">1</span>
+            <button class="basket__product__count_style bascket__product__btn_plus"> + </button>
+          </div>
+          <button class="basket__product__delete_btn">
+            <img 
+              class="basket__product__delete_btn_img"
+              src="./img/download.svg" 
+              alt="">
+
+          </button>
+        </div>
+
+
       </div>
     </template>
 
   </div>
   <div class="basket__options">
-    <p>Всего: <span>3000</span>&#8381</p>
-    <button class="basket__order-btn">Оформить заказ</button>
+    <p class="basket__total">Всего: <span>3000</span>&#8381</p>
+    <div class="basket__order-btns">
+      <button class="basket__order-btn basket__order_el-btn">Оформить заказ</button>
+      <button class="basket__btn_clear basket__order_el-btn">
+        Очистить корзину
+      </button>
+    </div>
+
   </div>
 
 </section>
@@ -149,7 +176,7 @@
       <div class="product_image">
         <img src="./img/gamburger.jpg" alt="">
       </div>
-      <p class="product_name">
+      <p class="product__name">
         Гамбургер
       </p>
       <p class="product_price">
