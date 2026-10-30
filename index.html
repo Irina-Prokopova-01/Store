@@ -9,6 +9,38 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="overlay">
+    <div class="modal">
+      <form class="order_form" action="">
+        <h3 class="modal__h3">
+          Оформление заказа
+        </h3>
+        <button class="modal_close_btn" type="button">
+          <img src="./img/x.svg" alt="">
+        </button>
+        <div class="input_container">
+          <label for="">Имя:</label>
+          <input name="name" class="form_input" type="text">
+        </div>
+        <div class="input_container">
+          <label for="">Фамилия:</label>
+          <input name="surname" class="form_input" type="text">
+        </div>
+        <div class="input_container">
+          <label for="">Адрес:</label>
+          <input name="address" class="form_input" type="text">
+        </div>
+        <div class="input_container">
+          <label for="">Номер телефона:</label>
+          <input name="phone" class="form_input" type="text">
+        </div>
+
+        <button>
+          Оформить заказ
+        </button>
+      </form>
+    </div>
+  </div>
   <div class="wrapper">
     <header class="header content-section">
       <div class='burger__menu'>
@@ -61,13 +93,69 @@
     </header>
 
     <div class="content-section">
-    <div class="catalog">
-      <span>КАТАЛОГ</span>
-      <img 
-        class="catalog__menu-img" 
-        src="./img/menu-icon.png" 
-        alt="Стрелка раскрывающегося меню"
-        >
+      <div class="catalog">
+        <span>КАТАЛОГ</span>
+        <img 
+          class="catalog__menu-img" 
+          src="./img/menu-icon.png" 
+          alt="Стрелка раскрывающегося меню"
+          >
+        <nav class="catalog__menu" id="catalog__menu">
+          <ul class="header__link-list">
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">РЫБА</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">КРЕВЕТКИ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ИКРА</a>
+            </li>
+                        <li class="header__link-list-item">
+              <a class='header__menu-link' href="">МОРЕПРОДУКТЫ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ПОЛУФАБРИКАТЫ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">КОНСЕРВЫ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ГОТОВАЯ ЕДА</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ПИВО</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">СНЕКИ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">НАПИТКИ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ЛАПША</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">СОУСЫ, УКСУС, МАСЛО</a>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">СПЕЦИИ, СОЛЬ, САХАР</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ТАБАК</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ЧАЙ, КОФЕ, СЛАДОСТИ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">СПОРТИВНОЕ ПИТАНИЕ, БАДЫ</a>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">БАРБЕКЮ</a>
+            </li>
+            <li class="header__link-list-item">
+              <a class='header__menu-link' href="">ПОДАРКИ</a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </div>
     <main class='content-section'>
@@ -122,10 +210,10 @@
   <div class="basket__products">
   </div>
   <div class="basket__options">
-    <p class="basket__total">Всего: <span>3000</span>&#8381</p>
+    <p class="basket__total">Всего: <span>0</span>&#8381</p>
     <div class="basket__order-btns">
-      <button class="basket__order-btn basket__order_el-btn">Оформить заказ</button>
-      <button class="basket__btn_clear basket__order_el-btn">
+      <button class="basket__order-btn basket__btn__make_order">Оформить заказ</button>
+      <button class="basket__btn_clear basket__btn__delet_order">
         Очистить корзину
       </button>
     </div>
@@ -180,7 +268,7 @@
       <p class="product_price">
         от <span>300</span>&#8381
       </p>
-      <button class="add_to_cart_btn" type="button">Add to cart</button>
+      <button class="add_to_cart_btn" type="button">Добавить в корзину</button>
     </div>
   </template>
 <script type="module" src="index.js"></script>

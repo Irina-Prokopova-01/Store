@@ -11,20 +11,26 @@ const burgerMenuOpen = document.querySelector('.burger__menu_btn')
 const headerMenu = document.querySelector('.header__menu');
 const totalBasketElement = document.querySelector('.basket__total span')
 const btnBasketClear = document.querySelector('.basket__btn_clear')
+const btnCatalogMenu = document.querySelector('.catalog')
+const catalogMenu = document.querySelector('.catalog__menu');
+const overlay = document.querySelector('.overlay')
+const btnBasketOrder = document.querySelector('.basket__order-btn')
+const modal = document.querySelector('.modal')
 
 
 let basketProducts = [];
 
 let totalBasket = 0;
 
+// функция считает итоговую сумму корзины
 function calcTotalBasket() {
     totalBasket = basketProducts.reduce((acc, p) => {
-        return acc + p.price
+        return acc + p.price * p.count
     }, 0)
-
     totalBasketElement.textContent = totalBasket
 }
 
+// функция добавляет товар в корзину при клике на кнопку «Добавить в корзину» в каталоге
 function basketProductsPush(product) {
     if (!product) return false
 
@@ -39,27 +45,47 @@ function basketProductsPush(product) {
     }  
 }
 
+// функция удаляет товар из корзины целиком (убирает позицию)
 function basketProductsRemove(product) {
     basketProducts = basketProducts.filter((p) => p._id !== product._id)
     replaceBasketProducts()
 }
 
+// функция очищает контейнер и полностью перерисовывает список товаров в корзине
 function replaceBasketProducts(){
     basketProductsConteiner.innerHTML = ''
     basketProducts.forEach(renderBasketProduct)
     calcTotalBasket()
 }
 
- 
+// функция возвращает массив из продуктов, пока работает как заглушка
 function getProducts() {
     //api запрос
-
     //
     return products
 }
 
-function renderBasketProduct(product) {
+// функция изменяет колличество позиций у одного товара
+function changeCountProductBasket(product, operator) {
+    basketProducts = basketProducts.map(p => {
+    if (p._id === product._id) {
+        return { 
+            ...p, 
+            count: operator === "+" 
+                ? p.count + 1 
+                : p.count > 1 
+                    ? p.count - 1 
+                    : p.count 
+        }
+    } else {
+        return p
+    }
+});
+replaceBasketProducts()
+}
 
+// функция создаёт одну карточку товара в корзине и навешивает на неё слушатель события
+function renderBasketProduct(product) {
     const clone = basketProductTemplate.content.cloneNode(true).querySelector('.basket__product')
     clone.querySelector('.basket__product__price span').textContent = product.price
     clone.querySelector('.basket__product__name').textContent = product.name
@@ -75,31 +101,13 @@ function renderBasketProduct(product) {
 
 
     btnPlus.addEventListener('click', () => {
-        basketProducts = basketProducts.map(p => {
-            if (p._id === product._id) {
-                return { ...p, count: p.count + 1 }
-            } else {
-                return p
-            }
-        });
-        console.log('Добавляем', basketProducts)
-        replaceBasketProducts()
+        changeCountProductBasket(product, "+")
     });
 
     
     btnMinus.addEventListener('click', () => {
-        console.log('Кликаем на -', basketProducts)
-        basketProducts = basketProducts.map(p => {
-            if (p._id === product._id) {
-                return { ...p, count: p.count - 1 }}
-            else {
-                return p
-            }
-            });
-            console.log('Уменьшаем',basketProducts)
-            replaceBasketProducts()
-
-        });
+        changeCountProductBasket(product, "-")
+    });
     
 
     
@@ -109,9 +117,7 @@ function renderBasketProduct(product) {
 
 }
 
-
-
-
+// функция создаёт карточку товара в каталоге и вешает на неё слушатель «Добавить в корзину»
 function renderProductCard(product) {
     const clone = templateProductCard.content.cloneNode(true).querySelector('.product')
     clone.querySelector('img').src = product.img
@@ -123,12 +129,14 @@ function renderProductCard(product) {
     btn.addEventListener('click', () => basketProductsPush(product))
 }
 
+// функция полностью очищает корзину — обнуляет массив и перерисовывает
 function clearBasket() {
     basketProducts = []
     replaceBasketProducts()
 
 }
 
+// точка входа — получает список товаров и рендерит карточки каталога
 function init() {
     const productsList = getProducts()
     productsList.forEach(renderProductCard)
@@ -136,6 +144,8 @@ function init() {
 
 init()
 
+
+// глобальные обработчики
 btnBasketOpen.addEventListener('click', () => {
     basket.classList.toggle('basket-open')
     wrapper.classList.toggle('wrapper_basket_open')
@@ -147,3 +157,22 @@ burgerMenuOpen.addEventListener('click', () => {
 })
 
 btnBasketClear.addEventListener('click', clearBasket)
+
+btnCatalogMenu.addEventListener('click', () => {
+    catalogMenu.classList.toggle('catalog__menu-open')
+})
+
+btnBasketOrder.addEventListener('click', () => {
+    overlay.classList.add('overlay-open')
+})
+
+overlay.addEventListener('click', (event) => {
+    if(event.target.classList.contains('overlay')){
+        overlay.classList.remove('overlay-open')
+    }
+})
+
+// modal.addEventListener('click', (event) => {
+//     event.stopPropagation()
+// })
+
