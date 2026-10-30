@@ -120,42 +120,6 @@
 
 <section class="basket">
   <div class="basket__products">
-    <template id="basket__product">
-      <div class="basket__product">
-        <div class="basket__product__img">
-            <img 
-              class="basket__product__img_el"
-              src="./img/shrimp.jpg" 
-              alt="">
-
-        </div>
-        <div class="basket__product_el">
-          <p class="basket__product__name">
-            Наименование товара
-          </p>
-        </div>
-        <div class="basket__product_el">
-          <p class="basket__product__price">
-            <span>6000</span>&#8381
-          </p>
-          <div class="basket__product__count">
-            <button class="basket__product__count_style bascket__product__btn_minus"> - </button>
-            <span class="basket__product__count_num">1</span>
-            <button class="basket__product__count_style bascket__product__btn_plus"> + </button>
-          </div>
-          <button class="basket__product__delete_btn">
-            <img 
-              class="basket__product__delete_btn_img"
-              src="./img/download.svg" 
-              alt="">
-
-          </button>
-        </div>
-
-
-      </div>
-    </template>
-
   </div>
   <div class="basket__options">
     <p class="basket__total">Всего: <span>3000</span>&#8381</p>
@@ -169,7 +133,41 @@
   </div>
 
 </section>
+  <template id="basket__product">
+    <div class="basket__product">
+      <div class="basket__product__img">
+          <img 
+            class="basket__product__img_el"
+            src="./img/shrimp.jpg" 
+            alt="">
 
+      </div>
+      <div class="basket__product_el">
+        <p class="basket__product__name">
+          Наименование товара
+        </p>
+      </div>
+      <div class="basket__product_el">
+        <p class="basket__product__price">
+          <span>6000</span>&#8381
+        </p>
+        <div class="basket__product__count">
+          <button class="basket__product__count_style bascket__product__btn_minus"> - </button>
+          <span class="basket__product__count_num">1</span>
+          <button class="basket__product__count_style bascket__product__btn_plus"> + </button>
+        </div>
+        <button class="basket__product__delete_btn">
+          <img 
+            class="basket__product__delete_btn_img"
+            src="./img/download.svg" 
+            alt="">
+
+        </button>
+      </div>
+
+
+    </div>
+  </template>
   
   <template id="product">
     <div class="product">
