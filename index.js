@@ -74,6 +74,19 @@ function renderBasketProduct(product) {
     const btnPlus = clone.querySelector('.bascket__product__btn_plus')
 
 
+    btnPlus.addEventListener('click', () => {
+        basketProducts = basketProducts.map(p => {
+            if (p._id === product._id) {
+                return { ...p, count: p.count + 1 }
+            } else {
+                return p
+            }
+        });
+        console.log('Добавляем', basketProducts)
+        replaceBasketProducts()
+    });
+
+    
     btnMinus.addEventListener('click', () => {
         console.log('Кликаем на -', basketProducts)
         basketProducts = basketProducts.map(p => {
@@ -82,24 +95,13 @@ function renderBasketProduct(product) {
             else {
                 return p
             }
-            })
+            });
+            console.log('Уменьшаем',basketProducts)
+            replaceBasketProducts()
 
-        })
+        });
     
 
-    btnPlus.addEventListener('click', () => {
-        basketProducts = basketProducts.map(p => {
-            if (p._id === product._id) {
-                return { ...p, count: p.count + 1 }}
-            else {
-                return p
-            }
-        })  
-
-
-    console.log(basketProducts)
-    replaceBasketProducts()
-})
     
     //     // перезаписать массив basketProducts на измененный через map busketProducts
     //     // в измененном массиве должен измениться счетчик продукта на + 1 
