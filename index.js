@@ -16,11 +16,39 @@ const catalogMenu = document.querySelector('.catalog__menu');
 const overlay = document.querySelector('.overlay')
 const btnBasketOrder = document.querySelector('.basket__order-btn')
 const modal = document.querySelector('.modal')
+const btnCloseModal = document.querySelector('.modal_close_btn')
+const orderForm = document.querySelector('.order_form')
+const btnModalMakeOrder = document.querySelector('.modal__btn_make_oder')
+const overlayMakeOrder = document.querySelector('.overlay_make_order')
+const basketCountAllElement = document.querySelector('.basket__count_all')
+const overlayClearBasket = document.querySelector('.overlay_clear_basket')
+const btnOverlayModalClearYes = document.querySelector('.overlay__modal_clear_btn_yes')
+const btnOverlayModalClearNo = document.querySelector('.overlay__modal_clear_btn_no')
+const catalogList = document.querySelector('.catalog__list')
+const overlayHeaderNav = document.querySelector('.overlay__header__nav')
+const overlayCatalogProduct = document.querySelector('.overlay__catalog__product')
 
 
 let basketProducts = [];
 
 let totalBasket = 0;
+
+let countBasketAll = 0;
+    
+
+function handleSubmitOrder(event){
+    event.preventDefault()
+    const body = {}
+    const inputs = event.target.querySelectorAll('.form_input')
+    inputs.forEach((input) => {
+        body[input.name] = input.value
+    })
+    overlay.classList.remove('overlay-open')
+    overlayMakeOrder.classList.add('overlay-open')
+    console.log(body)
+
+
+}
 
 // функция считает итоговую сумму корзины
 function calcTotalBasket() {
@@ -30,6 +58,15 @@ function calcTotalBasket() {
     totalBasketElement.textContent = totalBasket
 }
 
+function basketCountAll() {
+    countBasketAll = basketProducts.reduce((acc, p) => {
+        return acc + p.count
+    }, 0)
+    basketCountAllElement.textContent = countBasketAll
+
+    console.log(countBasketAll)
+}
+
 // функция добавляет товар в корзину при клике на кнопку «Добавить в корзину» в каталоге
 function basketProductsPush(product) {
     if (!product) return false
@@ -37,12 +74,18 @@ function basketProductsPush(product) {
     const intro = basketProducts.find(p => p._id === product._id)
     if (intro) {
         console.log('Уже есть в корзине')
-        return false
+        basketProducts = basketProducts.map((p) => {
+            if(p._id === product._id) {
+                return {...p, count: p.count + 1}
+            }
+            return p
+        }   
+    )
     } else {
         basketProducts.push({...product, count: 1}); 
-     
-        replaceBasketProducts()
+          
     }  
+    replaceBasketProducts()
 }
 
 // функция удаляет товар из корзины целиком (убирает позицию)
@@ -56,6 +99,8 @@ function replaceBasketProducts(){
     basketProductsConteiner.innerHTML = ''
     basketProducts.forEach(renderBasketProduct)
     calcTotalBasket()
+    basketCountAll()
+    btnBasketOrder.disabled = basketProducts.length === 0;
 }
 
 // функция возвращает массив из продуктов, пока работает как заглушка
@@ -152,27 +197,64 @@ btnBasketOpen.addEventListener('click', () => {
 
 })
 
-burgerMenuOpen.addEventListener('click', () => {
-    headerMenu.classList.toggle('header__menu-open')
+// burgerMenuOpen.addEventListener('click', () => {
+//     headerMenu.classList.toggle('header__menu-open')
+// })
+
+btnBasketClear.addEventListener('click', () => {
+    overlayClearBasket.classList.add('overlay-open')
 })
 
-btnBasketClear.addEventListener('click', clearBasket)
-
-btnCatalogMenu.addEventListener('click', () => {
-    catalogMenu.classList.toggle('catalog__menu-open')
-})
 
 btnBasketOrder.addEventListener('click', () => {
     overlay.classList.add('overlay-open')
 })
 
-overlay.addEventListener('click', (event) => {
-    if(event.target.classList.contains('overlay')){
-        overlay.classList.remove('overlay-open')
-    }
+overlay.addEventListener('click', () => {
+    overlay.classList.remove('overlay-open')
 })
 
-// modal.addEventListener('click', (event) => {
-//     event.stopPropagation()
-// })
+modal.addEventListener('click', (event) => {
+    event.stopPropagation()
+})
+
+btnCloseModal .addEventListener('click', () => {
+    overlay.classList.remove('overlay-open')
+})
+
+orderForm.addEventListener('submit', handleSubmitOrder)
+
+btnOverlayModalClearNo.addEventListener('click', () => {
+    overlayClearBasket.classList.remove('overlay-open')
+})
+
+btnOverlayModalClearYes.addEventListener('click', () => {
+     overlayClearBasket.classList.remove('overlay-open')
+     clearBasket()
+})
+
+overlayMakeOrder.addEventListener('click', () => {
+    overlayMakeOrder.classList.remove('overlay-open')
+})
+
+btnCatalogMenu.addEventListener('click', () => {
+    catalogMenu.classList.add('catalog__menu_open')
+    overlayCatalogProduct.classList.add('overlay__catalog__product_open')
+
+})
+
+overlayCatalogProduct.addEventListener('click', () => {
+    overlayCatalogProduct.classList.remove('overlay__catalog__product_open')
+})
+
+burgerMenuOpen.addEventListener('click', () => {
+    overlayHeaderNav.classList.add('overlay-open')
+    headerMenu.classList.toggle('header__menu-open')
+})
+
+overlayHeaderNav.addEventListener('click', () => {
+    overlayHeaderNav.classList.remove('overlay-open')
+})
+
+
 
