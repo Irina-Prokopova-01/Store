@@ -25,8 +25,9 @@ const overlayClearBasket = document.querySelector('.overlay_clear_basket')
 const btnOverlayModalClearYes = document.querySelector('.overlay__modal_clear_btn_yes')
 const btnOverlayModalClearNo = document.querySelector('.overlay__modal_clear_btn_no')
 const catalogList = document.querySelector('.catalog__list')
-const overlayHeaderNav = document.querySelector('.overlay__header__nav')
+const overlayBurgerNav = document.querySelector('.overlay__burger__nav')
 const overlayCatalogProduct = document.querySelector('.overlay__catalog__product')
+const body = document.querySelector('.body')
 
 
 let basketProducts = [];
@@ -240,20 +241,24 @@ overlayMakeOrder.addEventListener('click', () => {
 btnCatalogMenu.addEventListener('click', () => {
     catalogMenu.classList.add('catalog__menu_open')
     overlayCatalogProduct.classList.add('overlay__catalog__product_open')
+    body.classList.add('no-scroll')
 
 })
 
 overlayCatalogProduct.addEventListener('click', () => {
     overlayCatalogProduct.classList.remove('overlay__catalog__product_open')
+    body.classList.remove('no-scroll');
 })
 
 burgerMenuOpen.addEventListener('click', () => {
-    overlayHeaderNav.classList.add('overlay-open')
-    headerMenu.classList.toggle('header__menu-open')
+    overlayBurgerNav.classList.add('overlay-open')
+    body.classList.add('no-scroll');
+    // headerMenu.classList.toggle('header__menu-open')
 })
 
-overlayHeaderNav.addEventListener('click', () => {
-    overlayHeaderNav.classList.remove('overlay-open')
+overlayBurgerNav.addEventListener('click', () => {
+    overlayBurgerNav.classList.remove('overlay-open')
+    body.classList.remove('no-scroll')
 })
 
 

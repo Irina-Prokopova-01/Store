@@ -11,21 +11,37 @@
         <form class="login__form" action="">
             <h3 class="header__form">Авторизация</h3>
             <div class="input_container">
-                <label for="">Логин: </label>  
-                <input class="login__input" name="login" type="text" required>             
+                <label for="">Логин:</label>
+                <input 
+                    class="login__input"  
+                    name="login" 
+                    type="text"
+                    minlength="2"
+                    maxlength="20"
+                    placeholder="Логин"
+                    title="Формат: Ирина или Irina"
+                    required
+                >           
             </div>
             <div class="input_container">
-                <label for="">Пароль: </label>  
-                <input class="login__input"  name="password" type="text" required>         
+                <label for="">Пароль:</label>
+                <input 
+                    class="login__input"  
+                    name="password" 
+                    type="password" 
+                    minlength="6"
+                    placeholder="Пароль"
+                    required
+                >     
             </div>  
             <div class="form_registration">
                 <div class="form_registration_info">
-                    <p class="form_text">Такого пользователя не существует.</p> 
-                    <a class="text_href" href="./registration.html">Зарегистрироваться</a>
-                </div>
-                <div class="form_registration_reset_password">
-                    <p class="form_text">Забыли пароль?</p> 
+                    <p class="form_text">Неправильный логин или пароль.</p> 
+                    <p class="form_text">Восстановить пароль?</p> 
                     <a class="text_href" href="./registration.html">Сбросить пароль</a>
+                    <p class="form_text">или</p>
+                    <a class="text_href" href="./registration.html">Зарегистрироваться</a>
+                    
                 </div>
             </div>
 

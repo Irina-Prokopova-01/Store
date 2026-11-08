@@ -67,3 +67,40 @@
     border-radius: 8px;
     cursor: pointer;
 }
+
+.error_message {
+    background-color: white;
+    display: none;
+    flex-direction: column;
+    bottom: 0;
+}
+
+.error_message_text{
+    color: brown;
+    text-align: left;
+    font-size: 14px;
+}
+
+.error_message-open {
+    display: flex;
+}
+
+.error_message_btn{
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+}
+
+.error_message_btn img {
+    width: 100%;
+}
+
+.input__container{
+    position: relative;
+}
+
+.login__input{
+    padding: 5px;;
+}

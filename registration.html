@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="registration.css">
 </head>
 <body>
+    <div class="error_message">
+        <p class="error_message_text">
+            Ошибка в написании имени
+        </p>        
+    </div>
     <div class="registration_container">
         <form action="" class="registration__form">
             <h3 class="header__form">Регистрация</h3>
@@ -19,6 +24,7 @@
                     minlength="2"
                     maxlength="20"
                     placeholder="Имя"
+                    title="Формат: Ирина или Irina"
                     required
                 >
             </div>
@@ -37,7 +43,7 @@
             <div class="input__container">
                 <label for="">Номер телефона:</label>
                 <input 
-                    class="login__input"  
+                    class="login__input login__input__phone"  
                     name="phone" 
                     type="text"
                     placeholder="+7(913) 939 79 35"
@@ -55,7 +61,7 @@
                     required
                 >
             </div>
-            <div class="input__container">
+            <!-- <div class="input__container">
                 <label for="">Адрес доставки:</label>
                 <input 
                     class="login__input"  
@@ -63,8 +69,8 @@
                     type="text" 
                     required
                 >
-            </div>
-            <div class="input__container input__container_gender">
+            </div> -->
+            <!-- <div class="input__container input__container_gender">
                 <label for="">Пол:</label>
                 <div class="input__container_male">
                     <label for="">М</label>
@@ -83,22 +89,22 @@
                         value="female" 
                     >
                 </div>
-            </div>
-            <div class="input__container">
+            </div> -->
+            <!-- <div class="input__container">
                 <label for="">Дата рождения:</label>
                 <input 
                     class="login__input"  
                     name="birthdate" 
                     type="date" 
-                    required
                 >
-            </div>
+            </div> -->
             <div class="input__container">
                 <label for="">Пароль:</label>
                 <input 
                     class="login__input"  
                     name="password" 
                     type="password" 
+                    value="qwerty"
                     minlength="6"
                     placeholder="Пароль"
                     required
@@ -110,6 +116,7 @@
                     class="login__input"  
                     name="password" 
                     type="password" 
+                    value="qwerty"
                     minlength="6"
                     placeholder="Пароль"
                     required

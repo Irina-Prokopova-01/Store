@@ -33,7 +33,11 @@ body {
     font-size: 12px;
     font-weight: 700;
     margin: 0 20px;
+    /* overflow: hidden; */
+}
 
+body.no-scroll {
+    overflow: hidden;
 }
 
 button{
@@ -53,7 +57,16 @@ button{
     width: 100%;
     max-width: 1200px;
     margin: 10px auto;
-    position: relative;
+}
+
+.main__content-section {
+    display: grid;
+    grid-template-columns: min-content 1fr;
+    width: 100%;
+    max-width: 1200px;
+    margin: 10px auto;
+    align-items: start
+    /* position: relative; */
 }
 
 header{
@@ -68,13 +81,15 @@ header{
     font-weight: 700;
     font-size: 18px;
     padding: 10px 0 10px 0;
-    /* z-index: 100; */
+    z-index: 100%;
 }
 
 
 div.burger__menu{
     display: none;
 }
+
+
 
 .burger__menu-img{
     width: 100%;
@@ -87,6 +102,24 @@ div.burger__menu{
     background: transparent;
     border: 0;
 }
+
+.header__menu-link {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 8px;
+    transition: color 0.5s;
+    font-weight: 400;
+    } 
+
+.catalog__menu-link {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 8px;
+    transition: color 0.5s;
+    font-weight: 400;
+}
+
+
 
 .header__link-list{
     display: flex;
@@ -204,16 +237,12 @@ div.burger__menu{
     gap: 10px;
 }
 
-.header__menu-link:hover {
-    color: #fff;
-} 
-
 
 .products {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
-    max-width: 1200px;
+    /* max-width: 1200px; */
 }
 
 .product{
@@ -235,9 +264,20 @@ div.burger__menu{
     min-width: 0;
 }
 
+.product_image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f5f5f5; 
+}
 
 .product_image img{
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
 }
 
 .basket{
@@ -274,6 +314,7 @@ div.burger__menu{
     gap: 10px;
     border-bottom: 2px solid silver;
     padding: 10px;
+    z-index: 200%;
 }
 
 .basket__product_el{
@@ -382,8 +423,49 @@ div.burger__menu{
     font-size: 16px;
 }
 
+.form__search{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px 0;
+}
+
+.search__input {
+  flex: 1;  
+  /* min-width: 0;  */
+  height: 44px;
+  padding: 0 14px;
+  font-weight: 400;
+  color: #333;
+  background: #fff;
+  border: 2px solid silver;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search__input:focus {
+  border-color: #e05338;
+}
+
+.search__btn {
+  height: 44px;
+  padding: 0 20px;
+  font-weight: 700;
+  color: #3c3c3d;
+  background: #e05338;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.search__btn:hover {
+  background: #8d200d;
+}
+
 .catalog{
-    position: relative;
+    /* position: relative; */
     background-color: #e05338;
     padding: 20px 0 20px 20px;
     display: flex;
@@ -442,9 +524,9 @@ div.burger__menu{
     display: grid;
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 10px;
+    /* gap: 5px; */
     list-style: none;
-    margin: 10px;
+    /* margin: 10px; */
 }
 
 
@@ -462,6 +544,19 @@ div.burger__menu{
 }
 
 .overlay__header__nav{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(8, 8, 8, 0.424);
+    z-index: 999;
+    visibility: collapse;
+    opacity: 0;
+    transition: 0.5s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay__burger__nav {
     position: fixed;
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424);
@@ -519,23 +614,23 @@ div.burger__menu{
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424); 
     display: none; 
-    /* z-index: 10;
-    visibility: collapse;
+    z-index: 9999;
+    /* visibility: collapse;
     opacity: 0;
     transition: 0.5s;
     display: flex;
     justify-content: center;
-    align-items: center; */
+    align-items: center;  */
 
 }
 
 .overlay__catalog__product_open{
     display: flex; 
-    z-index: 10;
+    z-index: 9999;
 }
 
 .catalog__menu_open{
-    top: 23%;
+    top: 39%;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -615,7 +710,7 @@ div.burger__menu{
 @media (max-width: 1024px) {
     .products {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
     max-width: 1200px;
     }
@@ -632,6 +727,14 @@ div.burger__menu{
     justify-content: space-between;
     }
 
+    .header__menu-link:hover {
+    color: #fff;
+    } 
+
+    .catalog__menu-link:hover {
+        color: #e05338;
+    }
+
     body {
     font-size: 12px;
     font-weight: 700;
@@ -642,29 +745,37 @@ div.burger__menu{
     grid-template-columns: 1fr;
     align-items: start;
     gap: 10px;
+    border: 2p;
     list-style: none;
+    background: #e05338;
+    position: absolute;
+    top: 13%;
+    left: 2%;
+    right: 70%;
+    max-width: 150px;
+    min-width: 100px;
+    color: #3c3c3d;
+    font-weight: 400;
+    opacity: 1;
+    border-bottom: 2px solid silver;
+    border-radius: 8px;
+    box-shadow: 0 10px 10px #3c3c3d;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.7s ease, visibility 0.5s;
     }
 
     div.burger__menu{
     display: block;
     }
 
-    .header__menu-link {
-    display: block;
-    padding: 14px 20px;
-    border-radius: 8px;
-    transition: color 0.5s;
-    font-weight: 400;
-    } 
-
 
     .header__menu {
     position: absolute;
     top: 10%;
     left: 2%;
-    /* right: 0%; */
+    right: 0%;
     z-index: 1;
-    display: flex;
+    display: none;
     background: #e05338;
     color: #3c3c3d;
     font-weight: 400;
@@ -683,7 +794,10 @@ div.burger__menu{
     transform: translateY(0);
     z-index: 999;
     }
-    
+
+    .catalog__menu_open {
+    top: 33%;
+}
 }
 
 @media (max-width: 750px) {
@@ -691,6 +805,14 @@ div.burger__menu{
     .header__basket-text span {
     display: none;
     }
+
+    .products {
+    grid-template-columns: 1fr;
+    }
+
+    .catalog__menu_open {
+    top: 30%;
+}
 
 }
 
@@ -713,9 +835,5 @@ div.burger__menu{
     gap: 20px;
     max-height: 50px;
     gap: clamp(60px, 2vw, 120px);
-
     }
-
 }
-
-

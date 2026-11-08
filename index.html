@@ -8,7 +8,7 @@
   <title>Document</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="body">
   <!-- модальное окно с формой заказа -->
   <div class="overlay">
     <div class="modal">
@@ -44,8 +44,8 @@
   </div>
 
   <!-- оверлей для бургер-меню -->
-  <div class="overlay__header__nav">
-    <nav class="header__menu" id="header__menu">
+  <div class="overlay__burger__nav">
+    <nav class="burger__menu" id="header__menu">
       <ul class="header__link-list">
         <li class="header__link-list-item">
           <a class='header__menu-link' href="">Контакты</a>
@@ -137,6 +137,18 @@
     </header>
 <!-- каталог товаров -->
     <div class="content-section">
+      <form class="form__search" role="search" action="">
+        <input
+          class="search__input"
+          type="search"
+          name="qwestion"
+          placeholder="Поиск по каталогу…"
+          aria-label="Поиск по каталогу"
+        >
+        <button class="search__btn" type="submit" aria-label="Найти">
+          Найти
+        </button>
+      </form>
       <div class="catalog">
         <span>КАТАЛОГ</span>
         <img 
@@ -145,12 +157,16 @@
           alt="Стрелка раскрывающегося меню"
           >
       </div>
+      <!-- оверлей для выпадающего списка каталога -->
       <div class="overlay__catalog__product">
         <div class="catalog__list">
           <nav class="catalog__menu" id="catalog__menu">
             <ul class="catalog__link-list">
               <li class="catalog__link-list-item">
                 <a class='header__menu-link' href="">РЫБА</a>
+                <a class='header__menu-link' href=""> -белая</a>
+                <a class='header__menu-link' href=""> -красная</a>
+                <a class='header__menu-link' href=""> -соленая/копченая</a>
               </li>
               <li class="header__link-list-item">
                 <a class='header__menu-link' href="">КРЕВЕТКИ</a>
@@ -158,7 +174,7 @@
               <li class="header__link-list-item">
                 <a class='header__menu-link' href="">ИКРА</a>
               </li>
-                          <li class="header__link-list-item">
+              <li class="header__link-list-item">
                 <a class='header__menu-link' href="">МОРЕПРОДУКТЫ</a>
               </li>
               <li class="header__link-list-item">
@@ -209,7 +225,63 @@
 
     </div>
 <!-- Основной контент с карточками товара -->
-    <main class='content-section'>
+    <main class='main__content-section '>
+      <div class="products__column_left">
+        <ul class="catalog__link-list">
+          <li class="catalog__link-list-item">
+            <a class='catalog__menu-link' href="">РЫБА</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">КРЕВЕТКИ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ИКРА</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">МОРЕПРОДУКТЫ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ПОЛУФАБРИКАТЫ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">КОНСЕРВЫ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ГОТОВАЯ ЕДА</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ПИВО</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">СНЕКИ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">НАПИТКИ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ЛАПША</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">СОУСЫ, УКСУС, МАСЛО</a>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">СПЕЦИИ, СОЛЬ, САХАР</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ТАБАК</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ЧАЙ, КОФЕ, СЛАДОСТИ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">СПОРТИВНОЕ ПИТАНИЕ, БАДЫ</a>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">БАРБЕКЮ</a>
+          </li>
+          <li class="header__link-list-item">
+            <a class='catalog__menu-link' href="">ПОДАРКИ</a>
+          </li>
+        </ul>
+      </div>
       <div class="products"></div>
     </main>
 <!-- футер -->
