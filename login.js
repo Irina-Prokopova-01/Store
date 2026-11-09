@@ -6,12 +6,7 @@ const dataLoginsPasswords = [
     {
         login: 'Irina',
         password: '123456'
-    },
-    {
-        login: 'Anna',
-        password: '123456'
     }
-
 ]
 
 function loginFormInput(event){
