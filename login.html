@@ -7,8 +7,15 @@
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
+    <template class="template__error_message">
+        <div class="error_message">
+          <p class="error_message_text">
+            Ошибка в написании имени
+          </p>        
+        </div>
+    </template>
     <div class="login__container">
-        <form class="login__form" action="">
+        <form class="login__form" action="" novalidate>
             <h3 class="header__form">Авторизация</h3>
             <div class="input_container">
                 <label for="">Логин:</label>
@@ -19,7 +26,6 @@
                     minlength="2"
                     maxlength="20"
                     placeholder="Логин"
-                    title="Формат: Ирина или Irina"
                     required
                 >           
             </div>
@@ -34,7 +40,7 @@
                     required
                 >     
             </div>  
-            <div class="form_registration">
+            <div class="form_autorisation">
                 <div class="form_registration_info">
                     <p class="form_text">Неправильный логин или пароль.</p> 
                     <p class="form_text">Восстановить пароль?</p> 

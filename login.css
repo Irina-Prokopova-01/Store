@@ -60,7 +60,7 @@
     margin: 10px;
 }
 
-.form_registration{
+.form_autorisation{
     text-align: center;
     display: none;
     gap: 20px
@@ -89,4 +89,16 @@
 
 .login__input{
     padding: 5px;
+}
+
+.error_message {
+    display: none;
+}
+
+.error_message-open {
+    display: flex;
+}
+
+.error_message_text {
+    color: brown;
 }
