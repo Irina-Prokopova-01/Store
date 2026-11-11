@@ -1,4 +1,5 @@
-import { products } from "./products.js";
+import { products, categories } from "./products.js";
+
 
 const templateProductCard = document.querySelector('#product')
 const contenerProductCard = document.querySelector('.products')
@@ -28,6 +29,9 @@ const catalogList = document.querySelector('.catalog__list')
 const overlayBurgerNav = document.querySelector('.overlay__burger__nav')
 const overlayCatalogProduct = document.querySelector('.overlay__catalog__product')
 const body = document.querySelector('.body')
+const catalogMenuLinkTemplate = document.querySelector('#catalog__menu__link')
+const catalogContainer = document.querySelector('.products__column_left .catalog__link-list')
+
 
 
 let basketProducts = [];
@@ -111,6 +115,10 @@ function getProducts() {
     return products
 }
 
+function getAllCategories() {
+    return categories
+}
+
 // функция изменяет колличество позиций у одного товара
 function changeCountProductBasket(product, operator) {
     basketProducts = basketProducts.map(p => {
@@ -175,6 +183,24 @@ function renderProductCard(product) {
     btn.addEventListener('click', () => basketProductsPush(product))
 }
 
+function renderCategories(categori) {
+    const clone = catalogMenuLinkTemplate.content.cloneNode(true).querySelector('.catalog__link-list-item')
+    catalogContainer.append(clone)
+    
+    clone.querySelector('.catalog__menu-link').textContent = categori.name
+    const subcategoriesContainer = clone.querySelector('.catalog__menu__subcategories')
+    categori.subcategories.forEach(i => {
+        const element = document.createElement('li')
+        element.classList.add('catalog__list-subcategori')
+        subcategoriesContainer.append(element)
+        element.textContent = i.name
+    })
+    console.log(clone)
+    console.log(catalogContainer)
+
+
+}
+
 // функция полностью очищает корзину — обнуляет массив и перерисовывает
 function clearBasket() {
     basketProducts = []
@@ -184,12 +210,13 @@ function clearBasket() {
 
 // точка входа — получает список товаров и рендерит карточки каталога
 function init() {
+    const categories = getAllCategories()
+    categories.forEach(renderCategories)
     const productsList = getProducts()
     productsList.forEach(renderProductCard)
 }
 
 init()
-
 
 // глобальные обработчики
 btnBasketOpen.addEventListener('click', () => {

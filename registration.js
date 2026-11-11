@@ -15,6 +15,29 @@ const validationBody = {
     
 }
 
+// Маска для отображения: +7 (913) 939-79-35
+function formatPhoneDisplay(value) {
+    let digits = value.replace(/\D/g, '')
+
+    // Если начинается с 8 или 7 — приводим к 7
+    if (digits.startsWith('8')) digits = '7' + digits.slice(1)
+    if (!digits.startsWith('7')) digits = '7' + digits
+
+    // Ограничиваем: 7 + 10 цифр = 11
+    digits = digits.slice(0, 11)
+
+    const rest = digits.slice(1) // без ведущей 7
+
+    let result = '+7'
+    if (rest.length > 0) result += ' (' + rest.slice(0, 3)
+    if (rest.length >= 3) result += ')'
+    if (rest.length > 3) result += ' ' + rest.slice(3, 6)
+    if (rest.length > 6) result += '-' + rest.slice(6, 8)
+    if (rest.length > 8) result += '-' + rest.slice(8, 10)
+
+    return result
+}
+
 function normalizePhone(value) {
     const digits = value.replace(/\D/g, '')
     if (digits.length === 11 && (digits.startsWith('7') || digits.startsWith('8'))) {
@@ -73,6 +96,7 @@ function registrationFormInput(event) {
         let value = input.value.trim() 
         if (input.name === 'phone') {
             value = normalizePhone(value) 
+            input.value = value
         }
         body[input.name] = value
     });
@@ -91,4 +115,34 @@ function registrationFormInput(event) {
 registrationForm.addEventListener('submit', registrationFormInput)
 
 
-phone.addEventListener('focus', () => phone.value === '' ? phone.value = '+7' : phone.value)
+// phone.addEventListener('focus', () => phone.value === '' ? phone.value = '+7' : phone.value)
+phone.addEventListener('focus', () => {
+    if (phone.value === '') phone.value = '+7'
+})
+phone.addEventListener('input', (event) => {
+    const input = event.target
+    const cursorAtEnd = input.selectionStart === input.value.length
+
+    const formatted = formatPhoneDisplay(input.value)
+
+    // Не даём удалить код страны
+    if (formatted === '+7' && input.value.replace(/\D/g, '').length === 0) {
+        input.value = '+7'
+        return
+    }
+
+    input.value = formatted
+
+    // Курсор в конец, если пользователь печатал в конце
+    if (cursorAtEnd) {
+        input.setSelectionRange(formatted.length, formatted.length)
+    }
+})
+
+// Запрет удаления префикса "+7"
+phone.addEventListener('keydown', (event) => {
+    if (event.key === 'Backspace' && phone.value.replace(/\D/g, '').length <= 1) {
+        event.preventDefault()
+        phone.value = '+7'
+    }
+})

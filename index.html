@@ -161,7 +161,7 @@
       <div class="overlay__catalog__product">
         <div class="catalog__list">
           <nav class="catalog__menu" id="catalog__menu">
-            <ul class="catalog__link-list">
+            <ul class="catalog__link-list_overlay">
               <li class="catalog__link-list-item">
                 <a class='header__menu-link' href="">РЫБА</a>
                 <a class='header__menu-link' href=""> -белая</a>
@@ -200,6 +200,7 @@
               </li>
               <li class="header__link-list-item">
                 <a class='header__menu-link' href="">СОУСЫ, УКСУС, МАСЛО</a>
+              </li>
               <li class="header__link-list-item">
                 <a class='header__menu-link' href="">СПЕЦИИ, СОЛЬ, САХАР</a>
               </li>
@@ -228,10 +229,8 @@
     <main class='main__content-section '>
       <div class="products__column_left">
         <ul class="catalog__link-list">
-          <li class="catalog__link-list-item">
-            <a class='catalog__menu-link' href="">РЫБА</a>
-          </li>
-          <li class="header__link-list-item">
+
+          <!-- <li class="header__link-list-item">
             <a class='catalog__menu-link' href="">КРЕВЕТКИ</a>
           </li>
           <li class="header__link-list-item">
@@ -279,7 +278,7 @@
           </li>
           <li class="header__link-list-item">
             <a class='catalog__menu-link' href="">ПОДАРКИ</a>
-          </li>
+          </li> -->
         </ul>
       </div>
       <div class="products"></div>
@@ -389,6 +388,21 @@
       </p>
       <button class="add_to_cart_btn" type="button">Добавить в корзину</button>
     </div>
+  </template>
+  <template id="catalog__menu__link">
+    <li class="catalog__link-list-item">
+      <div class="catalog__link_list_categori_left">
+        <button>
+          <img class="catalog__link_list_categori_img" src="./img/plus.svg" alt="">
+        </button>
+        <a class='catalog__menu-link' href="">РЫБА</a>
+      </div>
+      <ul class="catalog__menu__subcategories">
+        <!-- <li class="catalog__list-subcategori">белая</li>
+        <li class="catalog__list-subcategori">красная</li>
+        <li class="catalog__list-subcategori">соленая/копченая</li> -->
+      </ul>
+    </li>
   </template>
 <script type="module" src="index.js"></script>
 </body>
