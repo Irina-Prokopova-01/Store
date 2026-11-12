@@ -539,8 +539,9 @@ div.burger__menu{
     list-style: none;
 }
 
-
-
+.catalog__list-subcategori {
+    cursor: pointer;
+}
 
 .overlay{
     position: fixed;
@@ -720,13 +721,16 @@ div.burger__menu{
 }
 
 .catalog__menu__subcategories {
+    display: none;
+}
+
+.catalog__menu__subcategories-open {
     display: flex;
     flex-direction: column;
     list-style: none;
     gap: 5px;
     padding: 5px 20px 5px 30px;
     font-weight: 400;
-
 }
 
 .catalog__link_list_categori_left{

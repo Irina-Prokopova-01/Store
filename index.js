@@ -30,7 +30,8 @@ const overlayBurgerNav = document.querySelector('.overlay__burger__nav')
 const overlayCatalogProduct = document.querySelector('.overlay__catalog__product')
 const body = document.querySelector('.body')
 const catalogMenuLinkTemplate = document.querySelector('#catalog__menu__link')
-const catalogContainer = document.querySelector('.products__column_left .catalog__link-list')
+const catalogContainer = document.querySelector('.catalog__link-list')
+const catalogLinkListCategoriLeft = document.querySelector('.catalog__link_list_categori_left')
 
 
 
@@ -187,18 +188,36 @@ function renderCategories(categori) {
     const clone = catalogMenuLinkTemplate.content.cloneNode(true).querySelector('.catalog__link-list-item')
     catalogContainer.append(clone)
     
-    clone.querySelector('.catalog__menu-link').textContent = categori.name
+    const catalogCategori = clone.querySelector('.catalog__menu-link')
+    catalogCategori.textContent = categori.name
     const subcategoriesContainer = clone.querySelector('.catalog__menu__subcategories')
+    const subSubcategoriesContainer = clone.querySelector('.catalog__menu__subsubcategories')
     categori.subcategories.forEach(i => {
         const element = document.createElement('li')
         element.classList.add('catalog__list-subcategori')
         subcategoriesContainer.append(element)
         element.textContent = i.name
     })
-    console.log(clone)
+
+    console.log(subSubcategoriesContainer)
     console.log(catalogContainer)
 
+    const catalogLinkListCategoriImg = clone.querySelector('.catalog__link_list_categori_img')
 
+    catalogCategori.addEventListener('click', (event) => {
+        event.preventDefault()
+        // event.stopPropagation()
+        subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
+    })
+
+    catalogLinkListCategoriImg.addEventListener('click', () => {      
+        subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
+    })
+
+    const catalogListSubcategori = clone.querySelector('.catalog__list-subcategori')
+        catalogListSubcategori.addEventListener('click', (e) => {
+            console.log(e)
+    })
 }
 
 // функция полностью очищает корзину — обнуляет массив и перерисовывает
@@ -287,6 +306,8 @@ overlayBurgerNav.addEventListener('click', () => {
     overlayBurgerNav.classList.remove('overlay-open')
     body.classList.remove('no-scroll')
 })
+
+
 
 
 
