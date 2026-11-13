@@ -32,6 +32,9 @@ const body = document.querySelector('.body')
 const catalogMenuLinkTemplate = document.querySelector('#catalog__menu__link')
 const catalogContainer = document.querySelector('.catalog__link-list')
 const catalogLinkListCategoriLeft = document.querySelector('.catalog__link_list_categori_left')
+const searchBtn = document.querySelector('.search__btn')
+const searchInput = document.querySelector('.search__input')
+const formSearch = document.querySelector('.form__search')
 
 
 
@@ -193,17 +196,52 @@ function renderCategories(categori) {
     const subcategoriesContainer = clone.querySelector('.catalog__menu__subcategories')
     const subSubcategoriesContainer = clone.querySelector('.catalog__menu__subsubcategories')
     categori.subcategories.forEach(i => {
+        const element_div = document.createElement('div')
+        element_div.classList.add('catalog__list-subcategori_div')
+        const element_btn = document.createElement('button')
+        element_btn.classList.add('catalog__list-subcategori_btn')
+        element_btn.type = 'button'
+        const element_img = document.createElement('img')
+        element_img.classList.add('catalog__list-subcategori_img')
+        element_img.src = './img/plus.svg'
         const element = document.createElement('li')
         element.classList.add('catalog__list-subcategori')
+        const elementP = document.createElement('p')
+        elementP.classList.add('catalog__list-subcategori_text')
+        // subcategoriesContainer.append(element_btn)
+        subcategoriesContainer.append(element_div)
         subcategoriesContainer.append(element)
-        element.textContent = i.name
-    })
+        element.append(element_div)
+        element_btn.append(element_img)
+        element.append(element_btn)
+        element.append(elementP)
+        element_div.append(element_btn)
+        element_div.append(elementP)
+        elementP.textContent = i.name
+        if(i.name?.length) {
+            const elenemtUl = document.createElement('ul')
+            elenemtUl.classList.add('catalog__menu__subsubcategories')
+            i.subcategories.forEach(e => {
+                const elementLi = document.createElement('li')
+                elementLi.classList.add('catalog__list-subsubcategori')
+                elementLi.textContent = e.name
+                elenemtUl.append(elementLi)
+        })
+        // слушатель событий открытия и закрытия подкатегории
+            element_div.addEventListener('click', (event) => {
+            // event.preventDefault()
+            elenemtUl.classList.toggle('catalog__menu__subsubcategories_open')
+        })
+        element.append(elenemtUl)
+        }
 
-    console.log(subSubcategoriesContainer)
-    console.log(catalogContainer)
+        
+    })
+    // console.log(catalogContainer)
 
     const catalogLinkListCategoriImg = clone.querySelector('.catalog__link_list_categori_img')
 
+    // слушатель событий открытия и закрытия категории
     catalogCategori.addEventListener('click', (event) => {
         event.preventDefault()
         // event.stopPropagation()
@@ -212,11 +250,6 @@ function renderCategories(categori) {
 
     catalogLinkListCategoriImg.addEventListener('click', () => {      
         subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
-    })
-
-    const catalogListSubcategori = clone.querySelector('.catalog__list-subcategori')
-        catalogListSubcategori.addEventListener('click', (e) => {
-            console.log(e)
     })
 }
 
@@ -305,6 +338,13 @@ burgerMenuOpen.addEventListener('click', () => {
 overlayBurgerNav.addEventListener('click', () => {
     overlayBurgerNav.classList.remove('overlay-open')
     body.classList.remove('no-scroll')
+})
+
+// слушатель для формы поиска
+formSearch.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const inputSearch = event.currentTarget.querySelector(`input[name="qwestion"]`).value
+    console.log(inputSearch)
 })
 
 

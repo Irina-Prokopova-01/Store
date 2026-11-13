@@ -543,6 +543,39 @@ div.burger__menu{
     cursor: pointer;
 }
 
+.catalog__list-subcategori {
+    cursor: pointer;
+}
+
+.catalog__list-subcategori_div{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.catalog__list-subcategori_btn{
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border: 0;
+}
+
+.catalog__list-subcategori_btn img {
+    width: 100%;
+}
+
+.catalog__menu__subsubcategories {
+  display: none;
+  list-style: none;
+  padding-left: 20px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.catalog__menu__subsubcategories_open {
+  display: flex;
+}
+
 .overlay{
     position: fixed;
     inset: 0;
@@ -758,8 +791,28 @@ div.burger__menu{
     will-change: transform;  
 }
 
+.catalog__list-subcategori_text {
+    transition: transform 0.3s ease; /* плавность */
+    transform-origin: center;        /* откуда растёт */
+    will-change: transform; 
+}
+
+.catalog__list-subcategori_text:hover {
+    transform: scale(1.2); 
+}
+
+.catalog__list-subcategori_img {
+    transition: transform 0.3s ease; /* плавность */
+    transform-origin: center;        /* откуда растёт */
+    will-change: transform; 
+}
+
+.catalog__list-subcategori_img:hover {
+    transform: scale(1.1); 
+}
+
 .catalog__link_list_categori_img:hover {
- transform: scale(1.2); 
+ transform: scale(1.1); 
 }
 
 

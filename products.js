@@ -233,11 +233,16 @@ export const categories = [
                 ]
             },
             {
-                name: 'соленая/копченая',
+                name: 'соленая',
                 subcategories: [
                     { name: 'слабосоленая' },
-                    { name: 'копченая' },
                     { name: 'вяленая' }
+                ]
+            },
+                        {
+                name: 'копченая',
+                subcategories: [
+                    { name: 'копченая' },
                 ]
             }
         ]
