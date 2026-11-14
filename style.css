@@ -477,7 +477,7 @@ div.burger__menu{
     background-color: #e05338;
     padding: 20px 0 20px 20px;
     display: flex;
-    justify-content: center;
+    justify-content: start;
     gap: 8px;
     border: 2px solid #fff;
     border-radius: 8px;
@@ -488,6 +488,7 @@ div.burger__menu{
     width: clamp(14px, 2vw, 20px);
     object-fit: contain;
     height: auto;
+    margin: 0 10px;
 
 }
 
@@ -815,7 +816,12 @@ div.burger__menu{
  transform: scale(1.1); 
 }
 
+.product__categories {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
 
+}
 
 @media (max-width: 1024px) {
     .products {

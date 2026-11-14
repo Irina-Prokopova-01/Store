@@ -38,6 +38,7 @@ const formSearch = document.querySelector('.form__search')
 
 
 
+
 let basketProducts = [];
 
 let totalBasket = 0;
@@ -181,10 +182,31 @@ function renderProductCard(product) {
     clone.querySelector('img').src = product.img
     clone.querySelector('.product_price span').textContent = product.price
     clone.querySelector('.product__name').textContent = product.name
+    clone.querySelector('.product__rate').textContent = product.rating
+    const categoriesContainer = clone.querySelector('.product__categories')
+    categoriesContainer.innerHTML = ''
+    product.categories.forEach(i => {
+        const link = document.createElement('a')
+        link.classList.add('product__categorie__link')
+        categoriesContainer.append(link)
+        link.textContent = i
+    })
     contenerProductCard.append(clone)
 
     const btn = clone.querySelector('.add_to_cart_btn')
     btn.addEventListener('click', () => basketProductsPush(product))
+}
+
+function heandelAcceptCategori(categoriStr) {
+    console.log('ищем:', JSON.stringify(categoriStr))
+    const products = getProducts()
+    const filteredProducts = products
+        .filter(i => i.categories
+            .some(categori => categori === categoriStr))
+            console.log(filteredProducts)
+    contenerProductCard.innerHTML = ''
+    filteredProducts.forEach(renderProductCard)
+    
 }
 
 function renderCategories(categori) {
@@ -226,16 +248,23 @@ function renderCategories(categori) {
                 elementLi.classList.add('catalog__list-subsubcategori')
                 elementLi.textContent = e.name
                 elenemtUl.append(elementLi)
+
+                elementLi.addEventListener('click', () => {
+                    heandelAcceptCategori(e.name)
+                })
         })
+
+                
         // слушатель событий открытия и закрытия подкатегории
-            element_div.addEventListener('click', (event) => {
+        element_div.addEventListener('click', (event) => {
             // event.preventDefault()
             elenemtUl.classList.toggle('catalog__menu__subsubcategories_open')
+            heandelAcceptCategori(i.name)
         })
         element.append(elenemtUl)
         }
 
-        
+
     })
     // console.log(catalogContainer)
 
@@ -246,10 +275,12 @@ function renderCategories(categori) {
         event.preventDefault()
         // event.stopPropagation()
         subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
+        heandelAcceptCategori(categori.name)
     })
 
     catalogLinkListCategoriImg.addEventListener('click', () => {      
         subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
+        heandelAcceptCategori(categori.name)
     })
 }
 
@@ -324,10 +355,10 @@ btnCatalogMenu.addEventListener('click', () => {
 
 })
 
-overlayCatalogProduct.addEventListener('click', () => {
-    overlayCatalogProduct.classList.remove('overlay__catalog__product_open')
-    body.classList.remove('no-scroll');
-})
+// overlayCatalogProduct.addEventListener('click', () => {
+//     overlayCatalogProduct.classList.remove('overlay__catalog__product_open')
+//     body.classList.remove('no-scroll');
+// })
 
 burgerMenuOpen.addEventListener('click', () => {
     overlayBurgerNav.classList.add('overlay-open')
