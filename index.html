@@ -235,7 +235,10 @@
     <main class='main__content-section '>
       <div class="products__column_left">
         <ul class="catalog__link-list">
-
+<!-- сюда добавляются категории и подкатегории товаров с помощью шаблона для категорий  -->
+          <ul class="catalog__menu__subcategories">
+            <ul class="catalog__menu__subsubcategories"></ul>
+          </ul>
           <!-- <li class="header__link-list-item">
             <a class='catalog__menu-link' href="">КРЕВЕТКИ</a>
           </li>
@@ -393,7 +396,7 @@
         от <span>300</span>&#8381
       </p>
       <p class="product__rate">
-        4.1
+        Рейтинг: <span>4.1</span>
       </p>
       <p class="product__categories">
         РЫБА, КОНСЕРВЫ
@@ -401,6 +404,8 @@
       <button class="add_to_cart_btn" type="button">Добавить в корзину</button>
     </div>
   </template>
+
+  <!-- шаблон для категорий -->
   <template id="catalog__menu__link">
     <li class="catalog__link-list-item">
       <div class="catalog__link_list_categori_left">
@@ -412,10 +417,40 @@
       <ul class="catalog__menu__subcategories">
         <!-- <li class="catalog__list-subcategori">белая</li>
         <li class="catalog__list-subcategori">красная</li>
-        <li class="catalog__list-subcategori">соленая/копченая</li> -->
+        <li class="catalog__list-subcategori">соленая/копченая</li> -->  
+        <!-- <li class="catalog__list-subcategori">
+          <div class="catalog__list-subcategori_div">
+            <button class="catalog__list-subcategori_btn" type="button">
+              <img class="catalog__list-subcategori_img" src="./img/plus.svg">
+            </button>
+            <p class="catalog__list-subcategori_text">
+              Белая
+            </p>
+          </div>
+          <ul class="catalog__menu__subsubcategories catalog__menu__subsubcategories_open"></ul>
+        </li>     -->
       </ul>
     </li>
   </template>
+
+  <!-- шаблон для подкатегорий -->
+  <template id="catalog__subcategori">
+    <li class="catalog__list-subcategori">
+      <div class="catalog__list-subcategori_div">
+        <button class="catalog__list-subcategori_btn" type="button">
+          <img class="catalog__list-subcategori_img" src="./img/plus.svg">
+        </button>
+        <p class="catalog__list-subcategori_text"></p>
+      </div>
+      <ul class="catalog__menu__subsubcategories"></ul>
+    </li>
+  </template>
+
+  <!-- шаблон для подПОДкатегорий -->
+  <template id="catalog__subsubcategori">
+    <li class="catalog__list-subsubcategori">efwe</li>
+  </template>
+  </body>
 <script type="module" src="index.js"></script>
 </body>
 

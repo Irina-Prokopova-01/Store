@@ -31,10 +31,11 @@ const overlayCatalogProduct = document.querySelector('.overlay__catalog__product
 const body = document.querySelector('.body')
 const catalogMenuLinkTemplate = document.querySelector('#catalog__menu__link')
 const catalogContainer = document.querySelector('.catalog__link-list')
-const catalogLinkListCategoriLeft = document.querySelector('.catalog__link_list_categori_left')
 const searchBtn = document.querySelector('.search__btn')
 const searchInput = document.querySelector('.search__input')
 const formSearch = document.querySelector('.form__search')
+const catalogSubcategoriTemplate = document.querySelector('#catalog__subcategori')
+const catalogSubSubcategoriTemplate = document.querySelector('#catalog__subsubcategori')
 
 
 
@@ -182,7 +183,7 @@ function renderProductCard(product) {
     clone.querySelector('img').src = product.img
     clone.querySelector('.product_price span').textContent = product.price
     clone.querySelector('.product__name').textContent = product.name
-    clone.querySelector('.product__rate').textContent = product.rating
+    clone.querySelector('.product__rate span').textContent = product.rating
     const categoriesContainer = clone.querySelector('.product__categories')
     categoriesContainer.innerHTML = ''
     product.categories.forEach(i => {
@@ -211,74 +212,54 @@ function heandelAcceptCategori(categoriStr) {
 
 function renderCategories(categori) {
     const clone = catalogMenuLinkTemplate.content.cloneNode(true).querySelector('.catalog__link-list-item')
-    catalogContainer.append(clone)
+    // catalogContainer.append(clone)
     
     const catalogCategori = clone.querySelector('.catalog__menu-link')
     catalogCategori.textContent = categori.name
     const subcategoriesContainer = clone.querySelector('.catalog__menu__subcategories')
-    const subSubcategoriesContainer = clone.querySelector('.catalog__menu__subsubcategories')
-    categori.subcategories.forEach(i => {
-        const element_div = document.createElement('div')
-        element_div.classList.add('catalog__list-subcategori_div')
-        const element_btn = document.createElement('button')
-        element_btn.classList.add('catalog__list-subcategori_btn')
-        element_btn.type = 'button'
-        const element_img = document.createElement('img')
-        element_img.classList.add('catalog__list-subcategori_img')
-        element_img.src = './img/plus.svg'
-        const element = document.createElement('li')
-        element.classList.add('catalog__list-subcategori')
-        const elementP = document.createElement('p')
-        elementP.classList.add('catalog__list-subcategori_text')
-        // subcategoriesContainer.append(element_btn)
-        subcategoriesContainer.append(element_div)
-        subcategoriesContainer.append(element)
-        element.append(element_div)
-        element_btn.append(element_img)
-        element.append(element_btn)
-        element.append(elementP)
-        element_div.append(element_btn)
-        element_div.append(elementP)
-        elementP.textContent = i.name
-        if(i.name?.length) {
-            const elenemtUl = document.createElement('ul')
-            elenemtUl.classList.add('catalog__menu__subsubcategories')
-            i.subcategories.forEach(e => {
-                const elementLi = document.createElement('li')
-                elementLi.classList.add('catalog__list-subsubcategori')
-                elementLi.textContent = e.name
-                elenemtUl.append(elementLi)
+    // const subSubcategoriesContainer = clone.querySelector('.catalog__menu__subsubcategories')
+    subcategoriesContainer.innerHTML = ''
+    // subSubcategoriesContainer.innerHTML = ''
+    // проходимся циклом по подкатегориям
+    categori.subcategories.forEach(i => {  
+        const cloneSubcategories = catalogSubcategoriTemplate.content.cloneNode(true).querySelector('.catalog__list-subcategori')    
+        cloneSubcategories.querySelector('.catalog__list-subcategori_text').textContent = i.name
+        const subSubcategoriesContainer = cloneSubcategories.querySelector('.catalog__menu__subsubcategories')
+        subSubcategoriesContainer.innerHTML = ''
+        // subcategoriesContainer.append(cloneSubcategories)
+        if(i.subcategories?.length) {
+        i.subcategories.forEach(e => {
+            const cloneSubSubcategories = catalogSubSubcategoriTemplate.content.cloneNode(true).querySelector('.catalog__list-subsubcategori')
+            cloneSubSubcategories.textContent = e.name
+            subSubcategoriesContainer.append(cloneSubSubcategories)
 
-                elementLi.addEventListener('click', () => {
-                    heandelAcceptCategori(e.name)
-                })
+            //  слушатель для под-подкатегории
+            cloneSubSubcategories.addEventListener('click', () => {
+                heandelAcceptCategori(e.name)
+            })
         })
-
-                
-        // слушатель событий открытия и закрытия подкатегории
-        element_div.addEventListener('click', (event) => {
-            // event.preventDefault()
-            elenemtUl.classList.toggle('catalog__menu__subsubcategories_open')
-            heandelAcceptCategori(i.name)
-        })
-        element.append(elenemtUl)
+        } else {
+            subSubcategoriesContainer.remove()
         }
+        
+        
+        subcategoriesContainer.append(cloneSubcategories)
 
-
+        // слушатель событий открытия и закрытия подкатегории
+    const catalogListSubcategoriDiv = cloneSubcategories.querySelector('.catalog__list-subcategori_div')
+    catalogListSubcategoriDiv.addEventListener('click', (event) => {
+    subSubcategoriesContainer .classList.toggle('catalog__menu__subsubcategories_open')
+        heandelAcceptCategori(i.name)
     })
-    // console.log(catalogContainer)
+        
+    })
+    catalogContainer.append(clone)
 
-    const catalogLinkListCategoriImg = clone.querySelector('.catalog__link_list_categori_img')
-
+    const catalogLinkListCategoriLeft = document.querySelector('.catalog__link_list_categori_left')
     // слушатель событий открытия и закрытия категории
     catalogCategori.addEventListener('click', (event) => {
         event.preventDefault()
         // event.stopPropagation()
-        subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
-        heandelAcceptCategori(categori.name)
-    })
-
-    catalogLinkListCategoriImg.addEventListener('click', () => {      
         subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
         heandelAcceptCategori(categori.name)
     })
