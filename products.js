@@ -3,7 +3,7 @@ export const products = [
         _id: '2',
         name: 'Семга не порционная',
         price: 2300,
-        img: "./img/Семга (не порционный кусок).jpg",
+        img: "/img/Семга (не порционный кусок).jpg",
         categories: ['Рыба', 'Красная', 'Лосось'],
         rating: 4.8
     },
@@ -11,7 +11,7 @@ export const products = [
         _id: '3',
         name: 'Стейк морской форели',
         price: 1899,
-        img: "./img/Стейк морской форели.jpg",
+        img: "/img/Стейк морской форели.jpg",
         categories: ['Рыба', 'Красная', 'Форель'],
         rating: 4.7
     },
@@ -19,7 +19,7 @@ export const products = [
         _id: '4',
         name: 'Семга стейк sup',
         price: 2300,
-        img: "./img/Семга_стейк_sup.jpg",
+        img: "/img/Семга_стейк_sup.jpg",
         categories: ['Рыба', 'Красная', 'Лосось'],
         rating: 4.9
     },
@@ -27,7 +27,7 @@ export const products = [
         _id: '1',
         name: 'Горбуша (штучная)',
         price: 799,
-        img: "./img/Горбуша (штучная).jpg",
+        img: "/img/Горбуша (штучная).jpg",
         categories: ['Рыба', 'Красная', 'Горбуша'],
         rating: 4.5
     },
@@ -35,7 +35,7 @@ export const products = [
         _id: '5',
         name: 'Феле трески порционное на коже',
         price: 1659,
-        img: "./img/Феле трески порционное на коже.jpg",
+        img: "/img/Феле трески порционное на коже.jpg",
         categories: ['Рыба', 'Белая', 'Треска'],
         rating: 4.8
     },
@@ -43,7 +43,7 @@ export const products = [
         _id: '6',
         name: 'Спинки трески',
         price: 2700,
-        img: "./img/Спинки_трески.jpg",
+        img: "/img/Спинки_трески.jpg",
         categories: ['Рыба', 'Белая', 'Треска'],
         rating: 4.6
     },
@@ -51,7 +51,7 @@ export const products = [
         _id: '7',
         name: 'Икра горбуши',
         price: 3999,
-        img: "./img/Икра_горбуши.jpg",
+        img: "/img/Икра_горбуши.jpg",
         categories: ['Икра', 'Красная', 'Горбуши'],
         rating: 4.9
     },
@@ -59,7 +59,7 @@ export const products = [
         _id: '8',
         name: 'Икра нерки',
         price: 3909,
-        img: "./img/Икра_нерки.jpg",
+        img: "/img/Икра_нерки.jpg",
         categories: ['Икра', 'Красная', 'Кеты'],
         rating: 4.8
     },
@@ -67,7 +67,7 @@ export const products = [
         _id: '9',
         name: 'Печень трески',
         price: 399,
-        img: "./img/Печень_трески.jpg",
+        img: "/img/Печень_трески.jpg",
         categories: ['Консервы', 'Рыбные', 'Натуральные'],
         rating: 4.7
     },
@@ -75,7 +75,7 @@ export const products = [
         _id: '10',
         name: 'Икра минтая',
         price: 299,
-        img: "./img/Икра_минтая.jpg",
+        img: "/img/Икра_минтая.jpg",
         categories: ['Икра', 'Икра других рыб', 'Минтая'],
         rating: 4.4
     },
