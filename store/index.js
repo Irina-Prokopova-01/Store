@@ -69,11 +69,19 @@ overlayBurgerNav.addEventListener('click', () => {
     body.classList.remove('no-scroll')
 })
 
+function searchInput(products) {
+
+}
+
 // слушатель для формы поиска
-formSearch.addEventListener('submit', (event) => {
+formSearch.addEventListener('input', (event) => {
     event.preventDefault()
     const inputSearch = event.currentTarget.querySelector(`input[name="qwestion"]`).value
     console.log(inputSearch)
+    const products = getProducts()
+    const productsFiltered = products.filter(i => i.name.includes(inputSearch))
+    console.log(productsFiltered )
+
 })
 
 
