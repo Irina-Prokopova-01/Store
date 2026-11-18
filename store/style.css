@@ -81,7 +81,7 @@ header{
     font-weight: 700;
     font-size: 18px;
     padding: 10px 0 10px 0;
-    /* z-index: 999999; */
+    z-index: 99999;
 }
 
 
@@ -317,7 +317,7 @@ div.burger__menu{
 .basket__products{
     flex: 1;
     overflow-y: scroll;
-    padding: 10px;
+    padding: 30px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -364,7 +364,7 @@ div.burger__menu{
 .basket__options{
     height: 100px;
     /* border-top: 2px solid silver; */
-    padding: 10px;
+    padding: 10px 30px;
 
 }
 
@@ -429,7 +429,7 @@ div.burger__menu{
 }
 
 .basket__total{
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .basket__total span{
@@ -589,7 +589,7 @@ div.burger__menu{
     position: fixed;
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424);
-    z-index: 999;
+    z-index: 999999;
     visibility: collapse;
     opacity: 0;
     transition: 0.5s;
@@ -615,7 +615,7 @@ div.burger__menu{
     position: fixed;
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424);
-    z-index: 999;
+    z-index: 999999;
     visibility: collapse;
     opacity: 0;
     transition: 0.5s;
@@ -641,7 +641,7 @@ div.burger__menu{
     position: fixed;
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424);
-    z-index: 999;
+    z-index: 999999;
     visibility: collapse;
     opacity: 0;
     transition: 0.5s;
@@ -953,11 +953,13 @@ div.burger__menu{
 
 @media (max-width: 700px) {
     .wrapper_basket_open{
-    width: 0px;
+    width: 100%;
     }
 
     .basket{
     width: 630px;
+    top: 80px;
+    border: 0;
     } 
 
     .header__basket{
