@@ -3,7 +3,7 @@
 // const searchContainer = document.querySelector('.search__container')
 
 
-// export function searchMessage(inputText) {
+// export function searchMessage(inputText, getProducts) {
 //     if (inputText) {
 //         searchContainer.classList.add('search__container-open')
 

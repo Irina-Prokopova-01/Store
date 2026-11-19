@@ -20,6 +20,7 @@ const searchMessageTemplate = document.querySelector('#search__input-message')
 const searchContainer = document.querySelector('.search__container')
 
 
+
 // функция возвращает массив из продуктов, пока работает как заглушка
 function getProducts() {
     //api запрос
@@ -32,10 +33,9 @@ function getAllCategories() {
 }
 
 
-function searchMessage(inputText) {
+export function searchMessage(inputText) {
     if (inputText) {
-        searchContainer.classList.add('search__container-open')
-
+        
         console.log(inputText)
         const products = getProducts()
         const filteredProducts = products
@@ -43,7 +43,6 @@ function searchMessage(inputText) {
             console.log(filteredProducts)
         const clone = searchMessageTemplate.content.cloneNode(true).querySelector('.search__message')
         clone.querySelector('.search__message-text').textContent = filteredProducts.length !== 0 ? filteredProducts.map(i => i.name).join('\n') : 'ничего не найдено'
-
         searchContainer.append(clone)
 
     } else {
@@ -54,19 +53,23 @@ function searchMessage(inputText) {
     // слушатель для формы поиска
 formSearch.addEventListener('input', (event) => {
     searchContainer.innerHTML = ''
+    searchContainer.classList.add('search__container-open')
     event.preventDefault()
     const inputSearch = event.currentTarget.querySelector(`input[name="qwestion"]`).value
     searchMessage(inputSearch) 
 })
 
+// searchMessage()
 
-searchMessage()
+
 
 // точка входа — получает список товаров и рендерит карточки каталога
+
 function init() {
     const categories = getAllCategories()
     categories.forEach((item) => renderCategories(item, getProducts, renderProductCard))
     const productsList = getProducts()
+    searchMessage(getProducts)
     productsList.forEach((item) => renderProductCard(item, basketProductsPush))
 }
 
@@ -99,10 +102,8 @@ burgerMenuOpen.addEventListener('click', () => {
 
 overlayBurgerNav.addEventListener('click', () => {
     overlayBurgerNav.classList.remove('overlay-open')
-    body.classList.remove('no-scroll')
+  
 })
-
-
 
 
 
