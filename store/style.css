@@ -438,6 +438,7 @@ div.burger__menu{
 }
 
 .form__search{
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -628,7 +629,7 @@ div.burger__menu{
     position: fixed;
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424);
-    z-index: 999;
+    z-index: 999999;
     visibility: collapse;
     opacity: 0;
     transition: 0.5s;
@@ -839,6 +840,32 @@ div.burger__menu{
 
 .product__categorie__link:hover {
     border: 1px solid #6c6c6e;
+}
+
+.search__container {
+    position: absolute;
+    background: white;
+    display: none;
+    flex-direction: column;
+    flex-wrap: wrap;
+    padding: 10px;
+    border: 1px solid #6c6c6e;
+    border-radius: 8px;
+    width: 70%;
+    z-index: 999999;
+}
+
+.search__container-open {
+    display: flex;
+}
+
+.search__message-text {
+  white-space: pre-line;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  line-height: 1.8;
 }
 
 @media (max-width: 1024px) {

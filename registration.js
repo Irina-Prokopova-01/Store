@@ -6,6 +6,7 @@ const nameForm = document.querySelector(`input[name="name"]`)
 const templateErrorMessage = document.querySelector('.template__error_message')
 const errorMessage = document.querySelector('.error_message')
 
+
 const validationBody = {
         name: {regExp: /^[A-Za-zА-Яа-я]+$/, message: 'Ошибка валидации: Имя'},
         surname: {regExp: /^[A-Za-zА-Яа-я]+$/, message: 'Ошибка валидации: Фамилия'},

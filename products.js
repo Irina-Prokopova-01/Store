@@ -202,7 +202,7 @@ export const products = [
         name: 'Икра форели',
         price: 3690,
         img: "",
-        categories: ['Икра', 'Красная', 'Форели'],
+        categories: ['Икра', 'Красная', 'Форель'],
         rating: 4.6
     },
     {
@@ -234,7 +234,7 @@ export const products = [
         name: 'Икра щуки',
         price: 590,
         img: "",
-        categories: ['Икра', 'Икра других рыб', 'Щуки'],
+        categories: ['Икра', 'Икра других рыб', 'Щука'],
         rating: 4.2
     },
 

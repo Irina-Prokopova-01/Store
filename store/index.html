@@ -137,7 +137,7 @@
     </header>
 <!-- каталог товаров -->
     <div class="content-section">
-      <form class="form__search" role="search" action="">
+      <form class="form__search" role="search" action="" autocomplete="off">
         <input
           class="search__input"
           type="search"
@@ -149,6 +149,7 @@
           Найти
         </button>
       </form>
+       <div class="search__container"></div>
       <div class="catalog">
         <span>ПО ЦЕНЕ</span>
         <img 
@@ -331,8 +332,15 @@
   <template id="catalog__subsubcategori">
     <li class="catalog__list-subsubcategori">efwe</li>
   </template>
+  <!-- шаблон для подсказок формы поиска -->
+  <template id="search__input-message">
+    <div class="search__message">
+      <a class="search__message-text" href="">
+        рыба
+      </a>
+    </div>
+  </template>
   </body>
 <script type="module" src="index.js"></script>
 </body>
-
 </html>

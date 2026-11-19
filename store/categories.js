@@ -4,6 +4,7 @@ const catalogSubcategoriTemplate = document.querySelector('#catalog__subcategori
 const catalogSubSubcategoriTemplate = document.querySelector('#catalog__subsubcategori')
 const contenerProductCard = document.querySelector('.products')
 
+
 function heandelAcceptCategori(categoriStr, getProducts, renderProductCard) {
     console.log('ищем:', JSON.stringify(categoriStr))
     const products = getProducts()
