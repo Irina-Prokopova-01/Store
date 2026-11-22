@@ -10,12 +10,15 @@ const wrapper = document.querySelector('.wrapper')
 const overlayClearBasket = document.querySelector('.overlay_clear_basket')
 const btnOverlayModalClearYes = document.querySelector('.overlay__modal_clear_btn_yes')
 const btnOverlayModalClearNo = document.querySelector('.overlay__modal_clear_btn_no')
+const body = document.querySelector('.body')
 
 let basketProducts = [];
 
 let totalBasket = 0;
 
 let countBasketAll = 0;
+
+const mobileQuery = window.matchMedia('(max-width: 750px)')
 
 // функция полностью очищает корзину — обнуляет массив и перерисовывает
 export function clearBasket() {
@@ -139,8 +142,20 @@ btnOverlayModalClearYes.addEventListener('click', () => {
 btnBasketOpen.addEventListener('click', () => {
     basket.classList.toggle('basket-open')
     wrapper.classList.toggle('wrapper_basket_open')
+
+    const isOpen = basket.classList.contains('basket-open')
+    const shouldLock = isOpen && mobileQuery.matches
+
+    body.classList.toggle('no-scroll', shouldLock)
 })
+
 
 btnBasketClear.addEventListener('click', () => {
     overlayClearBasket.classList.add('overlay-open')
+    body.classList.add('no-scroll')
+})
+
+overlayClearBasket.addEventListener('click', () => {
+    overlayClearBasket.classList.remove('overlay-open')
+    body.classList.remove('no-scroll')
 })

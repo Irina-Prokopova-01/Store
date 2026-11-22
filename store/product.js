@@ -2,7 +2,7 @@ const templateProductCard = document.querySelector('#product')
 const contenerProductCard = document.querySelector('.products')
 
 // функция создаёт карточку товара в каталоге и вешает на неё слушатель «Добавить в корзину»
-export function renderProductCard(product, basketProductsPush) {
+export function renderProductCard(product, basketProductsPush, heandelAcceptCategori, getProducts) {
     const clone = templateProductCard.content.cloneNode(true).querySelector('.product')
     clone.querySelector('img').src = product.img
     clone.querySelector('.product_price span').textContent = product.price
@@ -15,9 +15,16 @@ export function renderProductCard(product, basketProductsPush) {
         link.classList.add('product__categorie__link')
         categoriesContainer.append(link)
         link.textContent = i
+
+        link.addEventListener('click', (event) => {
+            event.preventDefault()
+            heandelAcceptCategori(i, getProducts, renderProductCard, basketProductsPush)
+        })
     })
     contenerProductCard.append(clone)
 
     const btn = clone.querySelector('.add_to_cart_btn')
     btn.addEventListener('click', () => basketProductsPush(product))
+
 }
+

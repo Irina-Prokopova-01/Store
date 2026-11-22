@@ -1,32 +1,110 @@
-// const formSearch = document.querySelector('.form__search')
-// const searchMessageTemplate = document.querySelector('#search__input-message')
-// const searchContainer = document.querySelector('.search__container')
+const searchMessageTemplate = document.querySelector('#search__input-message')
+const searchContainer = document.querySelector('.search__container')
+const inputSearch = document.querySelector(`.form__search input[name="qwestion"]`)
+const formSearch = document.querySelector('.form__search')
+const contenerProductCard = document.querySelector('.products')
+const btnSearchDelete = document.querySelector('.search__product__delete_btn')
+const searchBtn = document.querySelector('.search__btn')
 
+export function searchMessage(inputText, getProducts, renderProductCard, basketProductsPush) {
+    //  console.log(inputText)
+    if (inputText) {  
+        const products = getProducts()
+        const filteredProducts = products
+            .filter(i => i.name
+                .toLowerCase()
+                .trim()
+                .includes(inputText.toLowerCase())
+            || i.categories
+                .join(',')
+                .toLowerCase()
+                .trim()
+                .includes(inputText.toLowerCase())
+            )
 
-// export function searchMessage(inputText, getProducts) {
-//     if (inputText) {
-//         searchContainer.classList.add('search__container-open')
+        if(filteredProducts.length === 0) {
+            searchContainer.textContent = 'ничего не найдено'
+        } else {
+            searchContainer.innerHTML = ''
+            filteredProducts.forEach(i => {
+                const clone = searchMessageTemplate.content.cloneNode(true).querySelector('.search__message')
+                const text = i.name
+                clone.querySelector('.search__message-text').textContent = text
+                searchContainer.append(clone)
+                // console.log(`Что за продукты здесь ${text}`)
 
-//         console.log(inputText)
-//         const products = getProducts()
-//         const filteredProducts = products
-//         .filter(i => i.name.toLowerCase().trim().includes(inputText))
-//             console.log(filteredProducts)
-//         const clone = searchMessageTemplate.content.cloneNode(true).querySelector('.search__message')
-//         clone.querySelector('.search__message-text').textContent = filteredProducts.length !== 0 ? filteredProducts.map(i => i.name).join('\n') : 'ничего не найдено'
-//         searchContainer.append(clone)
+                clone.addEventListener('click', () => {
+                    inputSearch.value = text
+                    searchMessage(text, getProducts, renderProductCard, basketProductsPush)
+                    contenerProductCard.innerHTML = ''
+                    const currentText = text.trim()
+                    openSearchHelp(false)
+                    filteredProducts
+                        .filter(product => product.name.includes(currentText))
+                        .forEach((product) => renderProductCard(product, basketProductsPush))
+                })
 
-//     } else {
-//         return searchContainer.classList.remove('search__container-open')
-//     }
-// }
+            })
+        }                      
 
-//     // слушатель для формы поиска
-// formSearch.addEventListener('input', (event) => {
-//     searchContainer.innerHTML = ''
-//     event.preventDefault()
-//     const inputSearch = event.currentTarget.querySelector(`input[name="qwestion"]`).value
-//     searchMessage(inputSearch) 
-// })
+    } else {
+        return searchContainer.classList.remove('search__container-open')
+    }
+}
 
-// searchMessage()
+function openSearchHelp(condition) {
+    searchContainer.innerHTML = ''
+    if (condition) {
+        searchContainer.classList.add('search__container-open')
+    } else {
+        searchContainer.classList.remove('search__container-open')
+    }      
+}
+
+export function initSearch (getProducts, renderProductCard, basketProductsPush) {
+
+    // слушатель для формы поиска
+    inputSearch.addEventListener('input', (event) => {
+        event.preventDefault()
+        openSearchHelp(true)
+        const value = event.target.value
+        searchMessage(value, getProducts, renderProductCard, basketProductsPush) 
+    })
+
+     searchBtn.addEventListener('click', (event) => {
+        event.preventDefault()
+        const value = inputSearch.value.trim()
+        if (!value) return
+
+        const products = getProducts()
+        const productFilter = products.filter(p =>
+            p.name
+                .toLowerCase()
+                .trim()
+                .includes(value.toLowerCase()) ||
+            p.categories
+            .join(',')
+            .toLowerCase()
+            .trim()
+            .includes(value.toLowerCase())
+        )
+
+        contenerProductCard.innerHTML = ''
+        openSearchHelp(false)
+            if (productFilter.length === 0) {
+                searchContainer.textContent = 'ничего не найдено'
+        } else {
+            productFilter.forEach(product => renderProductCard(product, basketProductsPush))
+        }
+    })
+}
+
+formSearch.addEventListener('submit', (event) => {
+    event.preventDefault()
+})
+
+btnSearchDelete.addEventListener('click', (event) => {
+    event.preventDefault()
+    inputSearch .value = ''
+    searchContainer.classList.remove('search__container-open')
+})

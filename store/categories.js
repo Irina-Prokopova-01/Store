@@ -5,7 +5,7 @@ const catalogSubSubcategoriTemplate = document.querySelector('#catalog__subsubca
 const contenerProductCard = document.querySelector('.products')
 
 
-function heandelAcceptCategori(categoriStr, getProducts, renderProductCard) {
+export function heandelAcceptCategori(categoriStr, getProducts, renderProductCard, basketProductsPush) {
     console.log('ищем:', JSON.stringify(categoriStr))
     const products = getProducts()
     const filteredProducts = products
@@ -13,10 +13,10 @@ function heandelAcceptCategori(categoriStr, getProducts, renderProductCard) {
             .some(categori => categori === categoriStr))
             console.log(filteredProducts)
     contenerProductCard.innerHTML = ''
-    filteredProducts.forEach(renderProductCard)
+    filteredProducts.forEach((product) => renderProductCard(product, basketProductsPush, heandelAcceptCategori, getProducts))
 }
 
-export function renderCategories(categori, getProducts, renderProductCard) {
+export function renderCategories(categori, getProducts, renderProductCard, basketProductsPush) {
     const clone = catalogMenuLinkTemplate.content.cloneNode(true).querySelector('.catalog__link-list-item')
     const catalogCategori = clone.querySelector('.catalog__menu-link')
     catalogCategori.textContent = categori.name

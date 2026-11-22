@@ -1,5 +1,6 @@
 const overlay = document.querySelector('.overlay')
 const overlayMakeOrder = document.querySelector('.overlay_make_order')
+const body = document.querySelector('.body')
 
 export function handleSubmitOrder(event){
     event.preventDefault()
@@ -14,10 +15,12 @@ export function handleSubmitOrder(event){
 
 export function openOrder() {
     overlay.classList.add('overlay-open')
+    body.classList.add('no-scroll')
 }
 
 export function closeOrder() {
     overlay.classList.remove('overlay-open')
+    body.classList.remove('no-scroll')
 }
 
 overlay.addEventListener('click', closeOrder)

@@ -52,7 +52,7 @@ export const products = [
         name: 'Икра горбуши',
         price: 3999,
         img: "/img/Икра_горбуши.jpg",
-        categories: ['Икра', 'Красная', 'Горбуши'],
+        categories: ['Икра', 'Красная', 'Горбуша'],
         rating: 4.9
     },
     {
