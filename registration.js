@@ -6,6 +6,8 @@ const nameForm = document.querySelector(`input[name="name"]`)
 const templateErrorMessage = document.querySelector('.template__error_message')
 const errorMessage = document.querySelector('.error_message')
 
+const phoneRegExp = /^\+7\d{10}$/
+
 
 const validationBody = {
         name: {regExp: /^[A-Za-zА-Яа-я]+$/, message: 'Ошибка валидации: Имя'},
@@ -46,8 +48,6 @@ function normalizePhone(value) {
     }
     return '+' + digits
 }
-
-const phoneRegExp = /^\+7\d{10}$/
 
 function validation(body) {
     const errors = {}

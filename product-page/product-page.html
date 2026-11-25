@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="product-page.css">
+    <link rel="stylesheet" href="/header/header.css">
+    <link rel="stylesheet" href="/footer/footer.css">
+</head>
+
+<body>
+    <div class="wrapper">
+          <!-- оверлей для бургер-меню -->
+        <div class="overlay__burger__nav">
+            <nav class="burger__menu" id="header__menu">
+            <ul class="header__link-list">
+                <li class="header__link-list-item">
+                <a class='header__menu-link' href="">Контакты</a>
+                </li>
+                <li class="header__link-list-item">
+                <a class='header__menu-link' href="">Доставка</a>
+                </li>
+                <li class="header__link-list-item">
+                <a class='header__menu-link' href="">Рецепты</a>
+                </li>
+            </ul>
+            </nav>
+        </div>
+        <!-- шапка сайта -->
+        <header class="header content-section">
+        <div class='burger__menu'>
+            <button     
+            class="burger__menu_btn"
+            type="button"
+            aria-label="Меню">
+            <img 
+                class="burger__menu-img"
+                src="/img/menu.svg" alt=""
+            >
+            </button>
+        </div>
+        <nav class="header__menu" id="header__menu">
+            <ul class="header__link-list">
+            <li class="header__link-list-item">
+                <a class='header__menu-link' href="">Контакты</a>
+            </li>
+            <li class="header__link-list-item">
+                <a class='header__menu-link' href="">Доставка</a>
+            </li>
+            <li class="header__link-list-item">
+                <a class='header__menu-link' href="">Рецепты</a>
+            </li>
+            </ul>
+        </nav>
+        <a class="header__logo" target="_blank" rel="noopener">
+            <img 
+            class="header__logo-image"
+            src="/img/logo_fish.png"
+            alt="Логоти с изображением рыбки"
+            />
+        </a>
+        <div class="header__basket">
+            <div class="header__basket-promo">
+                <a class='header__basket-text' href="">
+                    <span class="header__basket-span">акция</span>
+                    <span class="header__basket-span">-30%</span>
+                </a>
+            </div>
+        </div>
+        </header>
+
+        <section class="product content-section">
+            <div class="product_image">
+                <button>Вернуться на главную</button>
+                <img src="/img/Семга_стейк_sup.jpg" alt="">
+            </div>
+            <div>
+                <h3>Наименование товара</h3>
+                <p>Описание товара</p>
+                <p>Условия хранения</p>
+                <p>Срок годности</p>
+                <p>Упаковка</p>
+                <p>Страна - изготовитель</p>
+                <div>
+                    <button class="basket__product__count_style bascket__product__btn_minus"> - </button>
+                    <span class="basket__product__count_num">1</span>
+                    <button class="basket__product__count_style bascket__product__btn_plus"> + </button>
+                </div>
+                <span>0</span>&#8381</p>
+                <div class="basket__order-btns">
+                    <button class="basket__order-btn basket__btn__make_order">Купить</button>
+                </div>
+                <p>рейтинг: 5</p>  
+            </div>
+   
+        </section>
+        <section class="content-section">
+              <h3>Отзывы</h3>
+              <form class="form">
+                <h4>Оставить отзыв</h4>
+                <div>
+                    <button class="star__btn" type="button"></button>  
+                    <button class="star__btn" type="button"></button> 
+                    <button class="star__btn" type="button"></button> 
+                    <button class="star__btn" type="button"></button> 
+                    <button class="star__btn" type="button"></button>                
+                </div>
+                <textarea name="" id=""></textarea>
+                <button>Оставить отзыв</button>
+              </form>
+        </section>
+        <!-- модальное окно для "Отзыв опубликован" -->
+         <div class="overlay">
+            <div class="modal">
+                <p class="overlay__text">
+                    Отзыв был опубликован
+                </p>
+                <button class="overlay__btn">Ok</button>
+            </div>
+         </div>
+        <!-- футер -->
+        <footer class="footer content-section">
+        <address class="address footer__address">
+            <ul class="footer__address">
+            <li class="footer__address-item">
+                <a href="tel:+99995555555">+7(968)577-31-34</a>
+            </li>
+            <li class="footer__address-item">
+                <a href="">г. Истра ул. Московская, 9</a>
+            </li>
+            <li class="footer__address-item">
+                <a href="">M4twins@yandex.ru</a>
+            </li>     
+            </ul>
+        </address>
+        <nav class="footer__menu">
+            <ul class="address footer__address">
+            <li class="footer__menu-list-item">
+                <a class="footer__menu-link footer__menu-link_active">главная</a>
+            </li>
+            <li class="footer__menu-list-item">
+                <a class="footer__menu-link" href="/registration.html">регистрация</a>
+            </li>
+            </ul>
+        </nav>
+        <ul class="footer__social-list">
+            <li>
+            <a href="#" target="_blank" rel="noopener">
+                <img
+                class="footer__social-icon"
+                src="/img/vk.svg"
+                alt="Иконка Контакт"
+                />
+            </a>
+            </li>
+            <li>
+            <a href="#" target="_blank" rel="noopener">
+                <img
+                class="footer__social-icon"
+                src="/img/yt.svg"
+                alt="Иконка телеграм"
+                />
+            </a>
+            </li>
+        </ul>
+        </footer>
+    </div>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="/header/header.js"></script>
+</body>
+</html>

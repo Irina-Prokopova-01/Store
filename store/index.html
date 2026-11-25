@@ -12,7 +12,7 @@
   <!-- модальное окно с формой заказа -->
   <div class="overlay">
     <div class="modal">
-      <form class="order_form" action="">
+      <form class="order_form" action="" novalidate>
         <h3 class="modal__h3">
           Оформление заказа
         </h3>
@@ -346,6 +346,13 @@
       </a>
     </div>
   </template>
+  <template class="template__error_message">
+    <div class="error_message">
+      <p class="error_message_text">
+        Ошибка в написании имени
+      </p>        
+    </div>
+</template>
   </body>
 <script type="module" src="index.js"></script>
 </body>

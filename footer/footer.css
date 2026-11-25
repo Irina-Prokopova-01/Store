@@ -1,0 +1,72 @@
+
+.footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 50px 20px;
+    border-top: 2px solid silver;
+}
+
+.footer__menu-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: auto;
+    flex-direction: column;
+}
+
+
+.footer__menu-list-item {
+    padding: 3px;
+    border-bottom: 1px solid black;
+    cursor: pointer;
+}
+
+.footer__menu-link_active {
+    border-bottom: 0px;
+}
+
+.footer__menu-list-item:hover {
+    border: 1px solid black;
+}
+
+.footer__social-list {
+    display: flex;
+    gap: 5px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer__social-list li {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;   /* запрет на сжатие/растяжение */
+}
+
+.footer__social-list a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.footer__social-icon {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;   /* или contain — см. ниже */
+    object-position: center;
+}
+
+.footer__address {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+}
+
+.footer__address-item {
+    list-style: none;
+}

@@ -595,7 +595,7 @@ div.burger__menu{
     position: fixed;
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424);
-    z-index: 999999999;
+    z-index: 999999999999999;
     visibility: collapse;
     opacity: 0;
     transition: 0.5s;
@@ -634,7 +634,7 @@ div.burger__menu{
     position: fixed;
     inset: 0;
     background-color: rgba(8, 8, 8, 0.424);
-    z-index: 999999;
+    z-index: 99999999999;
     visibility: collapse;
     opacity: 0;
     transition: 0.5s;
@@ -705,19 +705,20 @@ div.burger__menu{
 
 .modal{
     width: clamp(300px, 2vw, 500px);
-    height: clamp(300px, 2vw, 500px);
+    max-height: 90vh; 
     position: relative;
     background-color: white;
     padding: 10px;
     border: 2px solid silver;
     border-radius: 8px;
     box-shadow: 0 20px 20px #0c0c0c;
+    overflow-y: auto;
 }
 
 .order_form{
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 12px;
 
 }
 
