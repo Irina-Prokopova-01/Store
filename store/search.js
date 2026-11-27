@@ -6,7 +6,7 @@ const contenerProductCard = document.querySelector('.products')
 const btnSearchDelete = document.querySelector('.search__product__delete_btn')
 const searchBtn = document.querySelector('.search__btn')
 
-export function searchMessage(inputText, getProducts, renderProductCard, basketProductsPush) {
+export function searchMessage(inputText, getProducts, renderProductCard, basketProductsPush, user) {
     //  console.log(inputText)
     if (inputText) {  
         const products = getProducts()
@@ -22,6 +22,26 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
                 .includes(inputText.toLowerCase())
             )
 
+        function handleFilter (text) {
+
+            inputSearch.value = text
+            searchMessage(text, getProducts, renderProductCard, basketProductsPush)
+            contenerProductCard.innerHTML = ''
+            const currentText = text.trim()
+            openSearchHelp(false)
+            filteredProducts
+                .filter(product => product.name.includes(currentText))
+                .forEach((product) => renderProductCard(product, basketProductsPush))
+            localStorage.setItem('searchValue', text)
+        }
+
+        if(user){
+            handleFilter(inputText)
+        }
+
+        
+        
+        
         if(filteredProducts.length === 0) {
             searchContainer.textContent = 'ничего не найдено'
         } else {
@@ -33,21 +53,12 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
                 searchContainer.append(clone)
                 console.log(clone)
                 // console.log(`Что за продукты здесь ${text}`)
-
-                clone.addEventListener('click', () => {
-                    inputSearch.value = text
-                    searchMessage(text, getProducts, renderProductCard, basketProductsPush)
-                    contenerProductCard.innerHTML = ''
-                    const currentText = text.trim()
-                    openSearchHelp(false)
-                    filteredProducts
-                        .filter(product => product.name.includes(currentText))
-                        .forEach((product) => renderProductCard(product, basketProductsPush))
-                })
-
+                
+                clone.addEventListener('click',() => handleFilter(text))
+                
             })
         }                      
-
+        
     } else {
         return searchContainer.classList.remove('search__container-open')
     }
@@ -62,15 +73,21 @@ function openSearchHelp(condition) {
     }      
 }
 
-export function initSearch (getProducts, renderProductCard, basketProductsPush) {
-
+export function initSearch (getProducts, renderProductCard, basketProductsPush, user) {
+    
     // слушатель для формы поиска
     inputSearch.addEventListener('input', (event) => {
         event.preventDefault()
         openSearchHelp(true)
         const value = event.target.value
-        searchMessage(value, getProducts, renderProductCard, basketProductsPush) 
+        searchMessage(value, getProducts, renderProductCard, basketProductsPush, user) 
     })
+    
+    if(user) {
+        const text = localStorage.getItem('searchValue')
+        searchMessage(text, getProducts, renderProductCard, basketProductsPush, user)
+    }
+   
 
      searchBtn.addEventListener('click', (event) => {
         event.preventDefault()

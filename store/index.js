@@ -45,7 +45,7 @@ async function init() {
     const categories = await getAllCategories()
     categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user))
     const productsList = await getProducts()
-    initSearch(getProducts, renderProductCard, basketProductsPush)
+    initSearch(getProducts, renderProductCard, basketProductsPush, user)
     productsList.forEach((item) => renderProductCard(item, basketProductsPush))
     if(user) {
         const categoriStr = localStorage.getItem('savedCategory')
