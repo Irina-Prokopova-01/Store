@@ -1,17 +1,54 @@
 const overlay = document.querySelector('.overlay')
 const btnOverlay = document.querySelector('.overlay__btn')
 const form = document.querySelector('.form')
+const stars = document.querySelectorAll('.star__btn')
+const errorMessage = document.querySelector('.error_message')
+const btnFormContainer = document.querySelector('.form__container_btn')
+const formContainerTextarea = document.querySelector('.form__text')
+
+
+let starRating = 0
 
 function openModal() {
     overlay.classList.add('overlay-open')
+    formContainerTextarea.value = ""
 }
 
 function handleSubmit(event) {
     event.preventDefault()
+    const textArea = event.target.querySelector('.form__text')
+    let text = textArea.value.trim();
+    console.log(text)  
 
+    if (starRating === 0) {
+        errorMessage.classList.add('error_message-open');
+    } 
 
-    openModal()
+    if (starRating !== 0 || text && starRating !== 0) {
+        openModal()
+    } 
 }
+
+function starActiv() {
+    stars.forEach((star, index) => {
+    star.addEventListener('click', (event) => {
+        errorMessage.classList.remove('error_message-open');
+        console.log(event.target)
+        starRating = index + 1;
+        // btnFormContainer.disabled = starRating === 0;
+        console.log(index)
+        stars.forEach((e, i) => {
+            console.log(i)
+            if (i <= index) {
+                e.style.backgroundImage = 'url("/img/star-active.svg")'
+                }
+            })
+        })
+    })
+}
+
+starActiv()
+
 
 form.addEventListener('submit', handleSubmit)
 

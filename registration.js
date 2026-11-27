@@ -6,6 +6,7 @@ const nameForm = document.querySelector(`input[name="name"]`)
 const templateErrorMessage = document.querySelector('.template__error_message')
 const errorMessage = document.querySelector('.error_message')
 
+
 const phoneRegExp = /^\+7\d{10}$/
 
 
@@ -83,10 +84,7 @@ function openValidationMessage(errors) {
         inputContainer.append(clone)
         clone.classList.add('error_message-open')
     }
-
 }
-
-
 
 function registrationFormInput(event) {
     event.preventDefault()
