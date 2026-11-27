@@ -1,8 +1,10 @@
-import { products, categories } from "../products.js";
+import { products, categories, user } from "../products.js";
 import { openOrder, closeOrder, handleSubmitOrder } from "./order.js";
-import { renderCategories } from "./categories.js";
+import { renderCategories, heandelAcceptCategori } from "./categories.js";
 import { renderProductCard } from "./product.js";
 import { basketProductsPush } from "./basket.js";
+import { initSearch, searchMessage } from "./search.js";
+
 
 
 const burgerMenuOpen = document.querySelector('.burger__menu_btn')
@@ -32,45 +34,23 @@ function getAllCategories() {
     return categories
 }
 
-
-export function searchMessage(inputText) {
-    if (inputText) {
-        
-        console.log(inputText)
-        const products = getProducts()
-        const filteredProducts = products
-        .filter(i => i.name.toLowerCase().trim().includes(inputText))
-            console.log(filteredProducts)
-        const clone = searchMessageTemplate.content.cloneNode(true).querySelector('.search__message')
-        clone.querySelector('.search__message-text').textContent = filteredProducts.length !== 0 ? filteredProducts.map(i => i.name).join('\n') : 'ничего не найдено'
-        searchContainer.append(clone)
-
-    } else {
-        return searchContainer.classList.remove('search__container-open')
-    }
+function getUser() {
+    return user
 }
-
-    // слушатель для формы поиска
-formSearch.addEventListener('input', (event) => {
-    searchContainer.innerHTML = ''
-    searchContainer.classList.add('search__container-open')
-    event.preventDefault()
-    const inputSearch = event.currentTarget.querySelector(`input[name="qwestion"]`).value
-    searchMessage(inputSearch) 
-})
-
-// searchMessage()
-
-
 
 // точка входа — получает список товаров и рендерит карточки каталога
 
-function init() {
-    const categories = getAllCategories()
-    categories.forEach((item) => renderCategories(item, getProducts, renderProductCard))
-    const productsList = getProducts()
-    searchMessage(getProducts)
+async function init() {
+    const user = await getUser()
+    const categories = await getAllCategories()
+    categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user))
+    const productsList = await getProducts()
+    initSearch(getProducts, renderProductCard, basketProductsPush)
     productsList.forEach((item) => renderProductCard(item, basketProductsPush))
+    if(user) {
+        const categoriStr = localStorage.getItem('savedCategory')
+        heandelAcceptCategori(categoriStr, getProducts, renderProductCard, basketProductsPush)
+    }
 }
 
 init()

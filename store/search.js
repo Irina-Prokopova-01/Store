@@ -27,10 +27,11 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
         } else {
             searchContainer.innerHTML = ''
             filteredProducts.forEach(i => {
-                const clone = searchMessageTemplate.content.cloneNode(true).querySelector('.search__message')
+                const clone = searchMessageTemplate.content.cloneNode(true).querySelector('.search__message-text')
                 const text = i.name
-                clone.querySelector('.search__message-text').textContent = text
+                clone.textContent = text
                 searchContainer.append(clone)
+                console.log(clone)
                 // console.log(`Что за продукты здесь ${text}`)
 
                 clone.addEventListener('click', () => {

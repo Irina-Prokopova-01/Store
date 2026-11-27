@@ -1385,3 +1385,8 @@ export const categories = [
         ]
     }
 ];
+
+export const user = {
+    _id: '1',
+    name: 'Irina'
+}

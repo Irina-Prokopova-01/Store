@@ -19,6 +19,12 @@ function handleSubmit(event) {
     const textArea = event.target.querySelector('.form__text')
     let text = textArea.value.trim();
     console.log(text)  
+    if(starRating !== 0) {
+        const body = {
+            comment: text,
+            rating: starRating,
+        }
+    }
 
     if (starRating === 0) {
         errorMessage.classList.add('error_message-open');

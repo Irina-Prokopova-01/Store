@@ -6,7 +6,7 @@ const contenerProductCard = document.querySelector('.products')
 
 
 export function heandelAcceptCategori(categoriStr, getProducts, renderProductCard, basketProductsPush) {
-    console.log('ищем:', JSON.stringify(categoriStr))
+    console.log('ищем:', categoriStr)
     const products = getProducts()
     const filteredProducts = products
         .filter(i => i.categories
@@ -14,9 +14,11 @@ export function heandelAcceptCategori(categoriStr, getProducts, renderProductCar
             console.log(filteredProducts)
     contenerProductCard.innerHTML = ''
     filteredProducts.forEach((product) => renderProductCard(product, basketProductsPush, heandelAcceptCategori, getProducts))
+
+    localStorage.setItem('savedCategory', categoriStr)
 }
 
-export function renderCategories(categori, getProducts, renderProductCard, basketProductsPush) {
+export function renderCategories(categori, getProducts, renderProductCard, user) {
     const clone = catalogMenuLinkTemplate.content.cloneNode(true).querySelector('.catalog__link-list-item')
     const catalogCategori = clone.querySelector('.catalog__menu-link')
     catalogCategori.textContent = categori.name
@@ -62,4 +64,10 @@ export function renderCategories(categori, getProducts, renderProductCard, baske
         subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
         heandelAcceptCategori(categori.name, getProducts, renderProductCard)
     })
+
+    // запуск авто клика по категории после перзагрузки страницы
+    const categoriStr = localStorage.getItem('savedCategory')
+    if(user && categori.name === categoriStr) {
+        clone.click()
+    }
 }
