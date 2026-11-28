@@ -20,6 +20,11 @@ export function renderProductCard(product, basketProductsPush, heandelAcceptCate
             event.preventDefault()
             heandelAcceptCategori(i, getProducts, renderProductCard, basketProductsPush)
         })
+    //   Слушатель который при клике на карточку перенаправляет на страницу подробного описания продукта
+        const productImage = clone.querySelector('.product_image')
+        productImage.addEventListener('click', () => {
+            window.location.href = '/product-page/product-page.html'
+        })
     })
     contenerProductCard.append(clone)
 

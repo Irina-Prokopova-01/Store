@@ -6,6 +6,7 @@ const errorMessage = document.querySelector('.error_message')
 const btnFormContainer = document.querySelector('.form__container_btn')
 const formContainerTextarea = document.querySelector('.form__text')
 const btnProductAddToBasket = document.querySelector('.basket__order-btn')
+const btnReturn = document.querySelector('.return__btn')
 
 
 let starRating = 0
@@ -67,8 +68,8 @@ btnOverlay.addEventListener('click', () => {
     overlay.classList.remove('overlay-open')
 })
 
-// btnProductAddToBasket.addEventListener('click', (event) => {
-//     console.log('Кнопка:', event.currentTarget)
-//     replaceBasketProducts()
-//     // renderBasketProduct(product)
-// })
+
+// слушатель который возвращает пользователя на предыдущую страницу
+btnReturn.addEventListener('click', () => {
+    window.history.back()
+})
