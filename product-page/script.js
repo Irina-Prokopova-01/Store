@@ -5,6 +5,7 @@ const stars = document.querySelectorAll('.star__btn')
 const errorMessage = document.querySelector('.error_message')
 const btnFormContainer = document.querySelector('.form__container_btn')
 const formContainerTextarea = document.querySelector('.form__text')
+const btnProductAddToBasket = document.querySelector('.basket__order-btn')
 
 
 let starRating = 0
@@ -65,3 +66,9 @@ overlay.addEventListener('click', () =>{
 btnOverlay.addEventListener('click', () => {
     overlay.classList.remove('overlay-open')
 })
+
+// btnProductAddToBasket.addEventListener('click', (event) => {
+//     console.log('Кнопка:', event.currentTarget)
+//     replaceBasketProducts()
+//     // renderBasketProduct(product)
+// })

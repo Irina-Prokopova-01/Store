@@ -110,13 +110,40 @@ header{
 
 }
 
-.header__basket{
+.basket_btn {
+    position: relative;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    padding: 0 20px 0 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.basket__on span {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.header__basket {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content:flex-end;
+    justify-content: flex-end;
     gap: clamp(20px, 10vw, 50px);
-    padding: 10px;
 }
 
 
@@ -131,6 +158,15 @@ header{
     text-align: center;
     font-size: clamp(16px, 8.366px + 1.5267vw, 20px);;
 }
+
+.basket__item {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.basket__count_all
 
 .header__link-list{
     display: flex;

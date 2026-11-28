@@ -97,6 +97,7 @@ export function replaceBasketProducts(){
     calcTotalBasket()
     basketCountAll()
     btnBasketOrder.disabled = basketProducts.length === 0;
+    localStorage.setItem('productInBasket', JSON.stringify(basketProducts))
 }
 
 // функция создаёт одну карточку товара в корзине и навешивает на неё слушатель события

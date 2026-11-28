@@ -2,7 +2,7 @@ import { products, categories, user } from "../products.js";
 import { openOrder, closeOrder, handleSubmitOrder } from "./order.js";
 import { renderCategories, heandelAcceptCategori } from "./categories.js";
 import { renderProductCard } from "./product.js";
-import { basketProductsPush } from "./basket.js";
+import { basketProductsPush, renderBasketProduct } from "./basket.js";
 import { initSearch, searchMessage } from "./search.js";
 
 
@@ -45,6 +45,7 @@ async function init() {
     const categories = await getAllCategories()
     categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user))
     const productsList = await getProducts()
+
     initSearch(getProducts, renderProductCard, basketProductsPush, user)
     productsList.forEach((item) => renderProductCard(item, basketProductsPush))
     if(user) {

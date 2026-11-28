@@ -32,17 +32,17 @@
         </div>
         <!-- шапка сайта -->
         <header class="header content-section">
-        <div class='burger__menu'>
-            <button     
-            class="burger__menu_btn"
-            type="button"
-            aria-label="Меню">
-            <img 
-                class="burger__menu-img"
-                src="/img/menu.svg" alt=""
-            >
-            </button>
-        </div>
+            <div class='burger__menu'>
+                <button     
+                class="burger__menu_btn"
+                type="button"
+                aria-label="Меню">
+                <img 
+                    class="burger__menu-img"
+                    src="/img/menu.svg" alt=""
+                >
+                </button>
+            </div>
         <nav class="header__menu" id="header__menu">
             <ul class="header__link-list">
             <li class="header__link-list-item">
@@ -65,12 +65,16 @@
         </a>
         <div class="header__basket">
             <div class="header__basket-promo">
-                <a class='header__basket-text' href="">
+                <a class="header__basket-text" href="">
                     <span class="header__basket-span">акция</span>
                     <span class="header__basket-span">-30%</span>
                 </a>
             </div>
-        </div>
+            <button class="basket_btn basket__on" aria-label="Корзина" type="button">
+                <img class="basket__item" src="/img/bascket.svg" alt="Корзина с товарами">
+                <span class="basket__count_all">0</span>
+            </button>
+      </div>
         </header>
         <section class="return content-section">
                     <button class="return__btn">Вернуться назад</button>
@@ -94,14 +98,16 @@
                 <p class="product_h">Срок годности: </p>
                 <p class="product_h">Упаковка: </p>
                 <p class="product_h">Страна - изготовитель: </p>
-                <div>
+                <!-- <div>
                     <button class="basket__product__count_style bascket__product__btn_minus"> - </button>
                     <span class="basket__product__count_num">1</span>
                     <button class="basket__product__count_style bascket__product__btn_plus"> + </button>
-                </div>
-                <span>0</span>&#8381</p>
+                </div> -->
+                    <p class="product_price">
+                        <span>300</span>&#8381
+                    </p>
                 <div class="basket__order-btns">
-                    <button class="basket__order-btn basket__btn__make_order">Купить</button>
+                    <button class="basket__order-btn basket__btn__make_order">Добавить в корзину</button>
                 </div>
                 <p class="product_h">рейтинг: 5</p>  
             </div>
@@ -110,7 +116,6 @@
         <section class="content-section">
               <h3>Отзывы</h3>
               <form class="form">
-                <h4>Оставить отзыв</h4>
                 <div>
                     <button class="star__btn" type="button"></button>  
                     <button class="star__btn" type="button"></button> 
@@ -118,6 +123,7 @@
                     <button class="star__btn" type="button"></button> 
                     <button class="star__btn" type="button"></button>                
                 </div>
+                <h4>Оставить отзыв</h4>
                 <div class="form__container">
                     <textarea class='form__text' name="" id=""></textarea>
                     <button class="form__container_btn">Оставить отзыв</button>
