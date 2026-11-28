@@ -8,6 +8,9 @@ const formContainerTextarea = document.querySelector('.form__text')
 const btnProductAddToBasket = document.querySelector('.basket__order-btn')
 const btnReturn = document.querySelector('.return__btn')
 
+const basketProductsConteiner = document.querySelector('.basket__products')
+const btnBasketOrder = document.querySelector('.basket__order-btn')
+
 
 let starRating = 0
 

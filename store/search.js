@@ -51,7 +51,7 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
                 const text = i.name
                 clone.textContent = text
                 searchContainer.append(clone)
-                console.log(clone)
+                // console.log(clone)
                 // console.log(`Что за продукты здесь ${text}`)
                 
                 clone.addEventListener('click',() => handleFilter(text))

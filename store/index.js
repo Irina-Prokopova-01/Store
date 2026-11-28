@@ -35,7 +35,7 @@ function getAllCategories() {
 }
 
 function getUser() {
-    return user
+    // return user
 }
 
 // точка входа — получает список товаров и рендерит карточки каталога
@@ -43,7 +43,7 @@ function getUser() {
 async function init() {
     const user = await getUser()
     const categories = await getAllCategories()
-    categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user))
+    categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user, basketProductsPush))
     const productsList = await getProducts()
 
     initSearch(getProducts, renderProductCard, basketProductsPush, user)
