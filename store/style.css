@@ -465,6 +465,7 @@ div.burger__menu{
   transition: border-color 0.2s;
 }
 
+
 .form_search_input:hover {
   border-color: #e05338;
 }
