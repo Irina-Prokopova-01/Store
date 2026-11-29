@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="bonus.css">
+</head>
+<body class="bonus__message">
+    <div class="bonus__message_section">
+        <section class="bonus__message_info">
+            <img src="" alt="">
+            <h3 class="bonus__message_h">
+                <span>Заберите скидку 30% на первый заказ 2000</span>&#8381
+            </h3>
+            <p class="bonus__message_text">
+                Создайте аккаунт за 30 секунд и получите мгновенный доступ к закрытым скидкам и персональным предложениям.
+            </p>
+            <ul class="bonus__message_ul">
+                <li class="bonus__message_li">
+                    Бонусная программа: 1 бонус = 1 рубль при оплате
+                </li>
+                <li class="bonus__message_li">
+                    Сгорают только через 90 дней
+                </li>
+                <li class="bonus__message_li">
+                    Бесплатная доставка первого заказа
+                </li>
+            </ul>
+        </section>
+        <section class="registration__message_bonus">
+            <div class="error_message-autorisation"></div>
+            <template class="template__error_message">
+                <div class="error_message">
+                <p class="error_message_text">
+                    Ошибка в написании имени
+                </p>        
+                </div>
+            </template>
+                <!-- <p class="bonus__message_h">
+                    Вы еще не зарегистрированны.
+                </p> -->
+                <!-- <a href="./registration.html">Продолжить без регистрации</a> -->
+                <div class="registration_container">
+                    <form action="" class="registration__form" novalidate>
+                        <h3 class="header__form">Регистрация</h3>
+                        <div class="input__container">
+                            <label for="">Имя:</label>
+                            <input 
+                                class="login__input"  
+                                name="name" 
+                                type="text"
+                                minlength="2"
+                                maxlength="20"
+                                placeholder="Имя"
+                                title="Формат: Ирина или Irina"
+                                required
+                            >
+                        </div>
+                        <div class="input__container">
+                            <label for="">Фамилия:</label>
+                            <input 
+                                class="login__input"  
+                                name="surname" 
+                                type="text"
+                                minlength="3"
+                                maxlength="20"
+                                placeholder="Фамилия"
+                                required
+                            >
+                        </div>
+                        <div class="input__container">
+                            <label for="">Номер телефона:</label>
+                            <input 
+                                class="login__input login__input__phone"  
+                                name="phone" 
+                                type="text"
+                                placeholder="+7(913) 939 79 35"
+                                required
+                            >
+                        </div>
+                        <div class="input__container">
+                            <label for="">Email:</label>
+                            <input 
+                                class="login__input"  
+                                name="email" 
+                                placeholder="Email"
+                                required
+                            >
+                        </div>
+                        <div class="input__container">
+                            <label for="">Пароль:</label>
+                            <input 
+                                class="login__input"  
+                                name="password" 
+                                type="password"
+                                placeholder="Пароль"
+                                required
+                            >
+                        </div>
+                        <div class="input__container">
+                            <label for="">Повторите пароль:</label>
+                            <input 
+                                class="login__input"  
+                                name="confirmpassword"
+                                type="password" 
+                                placeholder="Пароль"
+                                required
+                            >
+                        </div>
+                        <button class="form__button">
+                            Зарегистрироваться
+                        </button>  
+                    </form>
+                </div>
+        </section>
+    </div>
+    <script type="module" src="registration.js"></script>
+</body>
+
+</html>

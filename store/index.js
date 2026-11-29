@@ -35,7 +35,7 @@ function getAllCategories() {
 }
 
 function getUser() {
-    // return user
+    return user
 }
 
 // точка входа — получает список товаров и рендерит карточки каталога
