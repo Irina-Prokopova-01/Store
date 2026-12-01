@@ -7,7 +7,6 @@ const btnSearchDelete = document.querySelector('.search__product__delete_btn')
 const searchBtn = document.querySelector('.search__btn')
 
 export function searchMessage(inputText, getProducts, renderProductCard, basketProductsPush, user) {
-    //  console.log(inputText)
     if (inputText) {  
         const products = getProducts()
         const filteredProducts = products
@@ -23,7 +22,7 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
             )
 
         function handleFilter (text) {
-
+            
             inputSearch.value = text
             searchMessage(text, getProducts, renderProductCard, basketProductsPush)
             contenerProductCard.innerHTML = ''
@@ -35,8 +34,13 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
             localStorage.setItem('searchValue', text)
         }
 
+        
         if(user){
-            handleFilter(inputText)
+            inputSearch.value = inputText
+            contenerProductCard.innerHTML = ''
+            filteredProducts
+                .forEach((product) => renderProductCard(product, basketProductsPush))
+            localStorage.setItem('searchValue', inputText)
         }
 
         
@@ -50,12 +54,8 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
                 const clone = searchMessageTemplate.content.cloneNode(true).querySelector('.search__message-text')
                 const text = i.name
                 clone.textContent = text
-                searchContainer.append(clone)
-                // console.log(clone)
-                // console.log(`Что за продукты здесь ${text}`)
-                
+                searchContainer.append(clone)                
                 clone.addEventListener('click',() => handleFilter(text))
-                
             })
         }                      
         
@@ -85,6 +85,7 @@ export function initSearch (getProducts, renderProductCard, basketProductsPush, 
     
     if(user) {
         const text = localStorage.getItem('searchValue')
+        
         searchMessage(text, getProducts, renderProductCard, basketProductsPush, user)
     }
    

@@ -46,12 +46,12 @@ async function init() {
     categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user, basketProductsPush))
     const productsList = await getProducts()
 
-    initSearch(getProducts, renderProductCard, basketProductsPush, user)
     productsList.forEach((item) => renderProductCard(item, basketProductsPush))
     if(user) {
         const categoriStr = localStorage.getItem('savedCategory')
         heandelAcceptCategori(categoriStr, getProducts, renderProductCard, basketProductsPush)
     }
+    initSearch(getProducts, renderProductCard, basketProductsPush, user)
 }
 
 init()
