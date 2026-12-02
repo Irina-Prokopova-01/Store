@@ -36,6 +36,23 @@ export function renderCategories(categori, getProducts, renderProductCard, user,
     const subcategoriesContainer = clone.querySelector('.catalog__menu__subcategories')
     catalogContainer.append(clone)
 
+    // запуск авто клика по категории после перзагрузки страницы
+    const categoriStr = localStorage.getItem('savedCategory')
+    if(user && categori.name === categoriStr) {
+        body.push(categoriStr)
+        console.log(body)
+        clone.click()
+    }
+
+     // слушатель событий открытия и закрытия категории
+    clone.addEventListener('click', (event) => {
+        event.preventDefault()
+        subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
+        heandelAcceptCategori(categori.name, getProducts, renderProductCard, basketProductsPush)
+        body.push(categori.name)
+        console.log(body)
+    })
+
     // проходимся циклом по подкатегориям
     categori.subcategories.forEach(i => {  
         
@@ -59,13 +76,13 @@ export function renderCategories(categori, getProducts, renderProductCard, user,
                     console.log(body)
                 })
 
-            // запуск авто клика по под-подкатегории после перзагрузки страницы
-            const subSubCategoriStr = localStorage.getItem('savedSubSubCategory')
-            if(user && e.name === subSubCategoriStr) {
-                // body.push(savedSubSubCategory)
-                // console.log(body)
-                cloneSubSubcategories.click()
-            }
+                // // запуск авто клика по под-подкатегории после перзагрузки страницы
+                // const subSubCategoriStr = localStorage.getItem('savedSubSubCategory')
+                // if(user && e.name === subSubCategoriStr) {
+                //     // body.push(savedSubSubCategory)
+                //     // console.log(body)
+                //     cloneSubSubcategories.click()
+                // }
             })
 
         } else {
@@ -79,6 +96,7 @@ export function renderCategories(categori, getProducts, renderProductCard, user,
             heandelAcceptCategori(i.name, getProducts, renderProductCard, basketProductsPush)
             body.push(i.name)
             console.log(body)
+            localStorage.setItem('savedSubCategory', i.name)
         })
         // запуск авто клика по подкатегории после перзагрузки страницы
         const subCategoriStr = localStorage.getItem('savedSubCategory')
@@ -86,22 +104,8 @@ export function renderCategories(categori, getProducts, renderProductCard, user,
             cloneSubcategories.click()
         }
     })
+    
+    
+   
 
-    // слушатель событий открытия и закрытия категории
-    clone.addEventListener('click', (event) => {
-        event.preventDefault()
-        subcategoriesContainer.classList.toggle('catalog__menu__subcategories-open')
-        heandelAcceptCategori(categori.name, getProducts, renderProductCard, basketProductsPush)
-        body.push(categori.name)
-        console.log(body)
-    })
-
-        // запуск авто клика по категории после перзагрузки страницы
-        const categoriStr = localStorage.getItem('savedCategory')
-        if(user && categori.name === categoriStr) {
-            // body.push(categoriStr)
-            localStorage.getItem('savedCategory')
-            console.log(body)
-            clone.click()
-        }
 }
