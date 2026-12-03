@@ -73,6 +73,15 @@ function openSearchHelp(condition) {
     }      
 }
 
+export async function resetSearch (getProducts, renderProductCard, basketProductsPush) {
+    searchContainer.classList.remove('search__container-open')
+    inputSearch.value = ''
+    localStorage.removeItem('searchValue')
+    contenerProductCard.innerHTML = ''
+    const products = await getProducts()
+    products.forEach(product => renderProductCard(product, basketProductsPush))
+}
+
 export function initSearch (getProducts, renderProductCard, basketProductsPush, user) {
     
     // слушатель для формы поиска
@@ -116,14 +125,12 @@ export function initSearch (getProducts, renderProductCard, basketProductsPush, 
             productFilter.forEach(product => renderProductCard(product, basketProductsPush))
         }
     })
+
+    btnSearchDelete.addEventListener('click', (event) => {
+        resetSearch(getProducts, renderProductCard, basketProductsPush)
+    })
 }
 
 formSearch.addEventListener('submit', (event) => {
     event.preventDefault()
-})
-
-btnSearchDelete.addEventListener('click', (event) => {
-    event.preventDefault()
-    inputSearch .value = ''
-    searchContainer.classList.remove('search__container-open')
 })

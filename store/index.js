@@ -1,9 +1,9 @@
 import { products, categories, user } from "../products.js";
 import { openOrder, closeOrder, handleSubmitOrder } from "./order.js";
-import { renderCategories, heandelAcceptCategori } from "./categories.js";
+import { renderCategories, heandelAcceptCategori, initCategory } from "./categories.js";
 import { renderProductCard } from "./product.js";
 import { basketProductsPush, renderBasketProduct } from "./basket.js";
-import { initSearch, searchMessage } from "./search.js";
+import { initSearch, searchMessage, resetSearch } from "./search.js";
 
 
 
@@ -42,19 +42,12 @@ function getUser() {
 
 async function init() {
     const user = await getUser()
-    const categories = await getAllCategories()
-    categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user, basketProductsPush))
     const productsList = await getProducts()
-
     productsList.forEach((item) => renderProductCard(item, basketProductsPush))
-    if(user) {
-        const categoriStr = localStorage.getItem('savedCategory')
-        heandelAcceptCategori(categoriStr, getProducts, renderProductCard, basketProductsPush)
-    }
+    const categories = await getAllCategories()
+    initCategory(categories, getProducts, renderProductCard, user, basketProductsPush, resetSearch)
     initSearch(getProducts, renderProductCard, basketProductsPush, user)
 }
-
-init()
 
 // глобальные обработчики
 
@@ -67,7 +60,6 @@ modal.addEventListener('click', (event) => {
 btnCloseModal .addEventListener('click', closeOrder)
 
 orderForm.addEventListener('submit', handleSubmitOrder)
-
 
 btnCatalogMenu.addEventListener('click', () => {
     catalogMenu.classList.add('catalog__menu_open')
@@ -83,5 +75,7 @@ burgerMenuOpen.addEventListener('click', () => {
 
 overlayBurgerNav.addEventListener('click', () => {
     overlayBurgerNav.classList.remove('overlay-open')
-  
+    
 })
+
+init()
