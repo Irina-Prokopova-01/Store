@@ -82,7 +82,7 @@ export async function resetSearch (getProducts, renderProductCard, basketProduct
     products.forEach(product => renderProductCard(product, basketProductsPush))
 }
 
-export function initSearch (getProducts, renderProductCard, basketProductsPush, user) {
+export function initSearch (getProducts, renderProductCard, basketProductsPush, user, resetCategory) {
     
     // слушатель для формы поиска
     inputSearch.addEventListener('input', (event) => {
@@ -90,6 +90,7 @@ export function initSearch (getProducts, renderProductCard, basketProductsPush, 
         openSearchHelp(true)
         const value = event.target.value
         searchMessage(value, getProducts, renderProductCard, basketProductsPush, user) 
+        resetCategory(getProducts, renderProductCard, basketProductsPush)
     })
     
     if(user) {
@@ -128,6 +129,7 @@ export function initSearch (getProducts, renderProductCard, basketProductsPush, 
 
     btnSearchDelete.addEventListener('click', (event) => {
         resetSearch(getProducts, renderProductCard, basketProductsPush)
+        // resetCategory(getProducts, renderProductCard, basketProductsPush)
     })
 }
 

@@ -1,6 +1,6 @@
 import { products, categories, user } from "../products.js";
 import { openOrder, closeOrder, handleSubmitOrder } from "./order.js";
-import { renderCategories, heandelAcceptCategori, initCategory } from "./categories.js";
+import { renderCategories, heandelAcceptCategori, initCategory, resetCategory } from "./categories.js";
 import { renderProductCard } from "./product.js";
 import { basketProductsPush, renderBasketProduct } from "./basket.js";
 import { initSearch, searchMessage, resetSearch } from "./search.js";
@@ -38,6 +38,7 @@ function getUser() {
     return user
 }
 
+
 // точка входа — получает список товаров и рендерит карточки каталога
 
 async function init() {
@@ -46,7 +47,7 @@ async function init() {
     productsList.forEach((item) => renderProductCard(item, basketProductsPush))
     const categories = await getAllCategories()
     initCategory(categories, getProducts, renderProductCard, user, basketProductsPush, resetSearch)
-    initSearch(getProducts, renderProductCard, basketProductsPush, user)
+    initSearch(getProducts, renderProductCard, basketProductsPush, user, resetCategory)
 }
 
 // глобальные обработчики
