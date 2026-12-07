@@ -155,24 +155,30 @@
       </form>
        <div class="search__container"></div>
       <div class="catalog">
-        <span>ПО ЦЕНЕ</span>
-        <img 
-          class="catalog__menu-img" 
-          src="/img/menu-icon.png" 
-          alt="Стрелка раскрывающегося меню"
-          >
-        <span>ПО РЕЙТИНГУ</span>
-        <img 
-          class="catalog__menu-img" 
-          src="/img/menu-icon.png" 
-          alt="Стрелка раскрывающегося меню"
-          >
+        <button class="catalog__menu_sort_price_btn" data-sort-price="default">
+          <span class="catalog__menu_sort_text">По цене</span>
+          <img 
+            class="catalog__menu-img" 
+            src="/img/menu-icon.png" 
+            alt="Стрелка раскрывающегося меню"
+            >
+        </button>
+        <button class="catalog__menu_sort_rating_btn">
+          <span class="catalog__menu_sort_text">По рейтингу</span>
+          <img 
+            class="catalog__menu-img" 
+            src="/img/menu-icon.png" 
+            alt="Стрелка раскрывающегося меню"
+            >
+        </button>
       </div>
     </div>
 <!-- Основной контент с карточками товара -->
     <main class='main__content-section '>
       <div class="products__column_left">
-        <button class="products__column_left_btn">Cброс фильтров</button>
+        <button class="products__column_left_btn" type="submit" aria-label="Сброс фильтров">
+          Cброс фильтров
+        </button>
         <ul class="catalog__link-list">
 <!-- сюда добавляются категории и подкатегории товаров с помощью шаблона для категорий  -->
         </ul>

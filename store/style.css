@@ -234,10 +234,24 @@ div.burger__menu{
     /* max-width: 1200px; */
 }
 
-/* .products__column_left {
-    z-index: 0;
-    position: relative;
-} */
+.products__column_left {
+    margin: 5px;
+}
+
+.catalog__menu_sort_rating_btn {
+    background-color: #e05338;
+    border: 0;
+}
+
+.catalog__menu_sort_price_btn {
+    background-color: #e05338;
+    border: 0;
+}
+
+.catalog__menu_sort_text {
+    font-weight: 700;
+    color: #333;
+}
 
 .product{
     display: flex;
@@ -482,7 +496,7 @@ div.burger__menu{
 }
 
 .search__btn:hover {
-  background: #8d200d;
+  background: #fa2803;
 }
 
 .catalog{
@@ -799,6 +813,21 @@ div.burger__menu{
     background-color: white;
     border: 0 solid wheat;
     cursor: pointer;
+}
+
+.products__column_left_btn {
+    height: 44px;
+    padding: 0 20px;
+    font-weight: 700;
+    color: #3c3c3d;
+    background: #e05338;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.products__column_left_btn:hover {
+    background: #fa2803;
 }
 
 .catalog__link_list_categori_img {

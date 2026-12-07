@@ -6,6 +6,8 @@ const contenerProductCard = document.querySelector('.products')
 const btnSearchDelete = document.querySelector('.search__product__delete_btn')
 const searchBtn = document.querySelector('.search__btn')
 
+
+// Фильтрует продукты по введённому тексту и показывает подсказки в выпадающем контейнере
 export function searchMessage(inputText, getProducts, renderProductCard, basketProductsPush, user) {
     if (inputText) {  
         const products = getProducts()
@@ -21,6 +23,7 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
                 .includes(inputText.toLowerCase())
             )
 
+        // Функция - обработчик клика по подсказке
         function handleFilter (text) {
             
             inputSearch.value = text
@@ -63,7 +66,7 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
         return searchContainer.classList.remove('search__container-open')
     }
 }
-
+// Функция открывает/закрывает выпадающий контейнер подсказок
 function openSearchHelp(condition) {
     searchContainer.innerHTML = ''
     if (condition) {
@@ -73,6 +76,7 @@ function openSearchHelp(condition) {
     }      
 }
 
+// Функция сбрасывает поиск — очищает инпут, localStorage, контейнер карточек и заново рендерит все продукты.
 export async function resetSearch (getProducts, renderProductCard, basketProductsPush) {
     searchContainer.classList.remove('search__container-open')
     inputSearch.value = ''
@@ -82,9 +86,10 @@ export async function resetSearch (getProducts, renderProductCard, basketProduct
     products.forEach(product => renderProductCard(product, basketProductsPush))
 }
 
+//  функция инициализирует все обработчики поиска
 export function initSearch (getProducts, renderProductCard, basketProductsPush, user, resetCategory) {
     
-    // слушатель для формы поиска
+    // Слушатель для формы поиска
     inputSearch.addEventListener('input', (event) => {
         event.preventDefault()
         openSearchHelp(true)
@@ -133,6 +138,7 @@ export function initSearch (getProducts, renderProductCard, basketProductsPush, 
     })
 }
 
+// Отменяет стандартную отправку формы (preventDefault), чтобы страница не перезагружалась при нажатии Enter в поле поиска
 formSearch.addEventListener('submit', (event) => {
     event.preventDefault()
 })

@@ -22,13 +22,14 @@ export async function resetCategory(getProducts, renderProductCard, basketProduc
     products.forEach(product => renderProductCard(product, basketProductsPush))
 }
 
+// инициализация каталога — первичная отрисовка всех категорий + навешивание обработчика сброса
 export async function initCategory(categories, getProducts, renderProductCard, user, basketProductsPush, resetSearch) {
     categories.forEach((item) => renderCategories(item, getProducts, renderProductCard, user, basketProductsPush, resetSearch))
 
     btnProductsColumnLeft.addEventListener('click', () => resetCategory(getProducts, renderProductCard, basketProductsPush))
 }
 
-
+//  фильтрует товары по названию категории (подкатегории/под-подкатегории) и их отрисовывает
 export function heandelAcceptCategori(categoriStr, getProducts, renderProductCard, basketProductsPush) {
     console.log('ищем:', categoriStr)
     const products = getProducts()
@@ -40,6 +41,7 @@ export function heandelAcceptCategori(categoriStr, getProducts, renderProductCar
     filteredProducts.forEach((product) => renderProductCard(product, basketProductsPush, heandelAcceptCategori, getProducts))
 }
 
+// отрисовка категории со всеми её подкатегориями и под-подкатегориями, восстановление состояния меню из localStorage
 export function renderCategories(categori, getProducts, renderProductCard, user, basketProductsPush, resetSearch) {
     const clone = catalogMenuLinkTemplate.content.cloneNode(true).querySelector('.catalog__link-list-item')
     const catalogCategori = clone.querySelector('.catalog__menu-link')
