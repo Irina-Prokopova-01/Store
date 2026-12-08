@@ -35,7 +35,7 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
             const currentText = text.trim()
             openSearchHelp(false)
             filteredProducts
-                .filter(product => product.name.includes(currentText))
+                .filter(product => product.name.toLowerCase().includes(currentText.toLowerCase))
                 .forEach((product) => renderProductCard(product, basketProductsPush))
             localStorage.setItem('searchValue', text)
         }

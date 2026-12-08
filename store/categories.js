@@ -6,6 +6,12 @@ const contenerProductCard = document.querySelector('.products')
 const btnProductsColumnLeft = document.querySelector('.products__column_left_btn')
 
 
+export function categoryFilterProducts(products, categoriStr) {
+    return products
+        .filter(i => i.categories
+            .some(categori => categori === categoriStr))
+}
+
 export async function resetCategory(getProducts, renderProductCard, basketProductsPush) {
     localStorage.removeItem('savedCategory')
     localStorage.removeItem('savedSubCategory')

@@ -1,6 +1,6 @@
 import { products, categories, user } from "../products.js";
 import { openOrder, closeOrder, handleSubmitOrder } from "./order.js";
-import { renderCategories, heandelAcceptCategori, initCategory, resetCategory } from "./categories.js";
+import { renderCategories, heandelAcceptCategori, initCategory, resetCategory, categoryFilterProducts } from "./categories.js";
 import { renderProductCard } from "./product.js";
 import { basketProductsPush, renderBasketProduct } from "./basket.js";
 import { initSearch, searchMessage, resetSearch, searchFilterProducts } from "./search.js";
@@ -43,14 +43,30 @@ function getUser() {
 
 // функция сортировки продукта по цене
 async function sortPrice(button, sortKey, resetCategory, resetSearch, getProducts, renderProductCard, basketProductsPush) {
-    resetCategory(getProducts, renderProductCard, basketProductsPush)
+    // resetCategory(getProducts, renderProductCard, basketProductsPush)
     const directionSort = button.dataset['sort']
     let products = await getProducts()
     const searchStorage = localStorage.getItem('searchValue')
+
     if(searchStorage) {
        products = searchFilterProducts(products, searchStorage)
     }
-    // const categoriStorage = localStorage.getItem('savedCategory')
+
+    // resetSearch(getProducts, renderProductCard, basketProductsPush)
+    const categoryStorage = localStorage.getItem('savedCategory')
+    const subCategoryStorage = localStorage.getItem('savedSubCategory')
+    const subSubCategoryStorage = localStorage.getItem('savedSubSubCategory')
+
+    if(categoryStorage) {
+        products = categoryFilterProducts(products, categoryStorage)
+            if(subCategoryStorage) {
+                products = categoryFilterProducts(products, subCategoryStorage)  
+            }
+                if(subSubCategoryStorage) {
+                    products = categoryFilterProducts(products, subSubCategoryStorage)  
+                }
+    }
+
     button.dataset['sort'] = 
         directionSort === 'default' ? 'increase' : 
         directionSort === 'increase' ? 'decrease' : 'default'

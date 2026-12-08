@@ -36,6 +36,21 @@ a {
   background-image: var(--img);
 }
 
+.catalog__menu_sort_price_btn{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;  
+}
+
+.catalog__menu_sort_rating_btn{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;  
+}
+
+
 .catalog__menu_sort_price_btn[data-sort='default'] .catalog__menu-img{ 
     --img: url('/img/chevrons-up-down.svg'); 
 }
