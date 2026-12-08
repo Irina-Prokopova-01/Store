@@ -25,6 +25,41 @@ a {
     color: inherit;
 }
 
+.catalog__menu-img {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  /* --img: url('/img/chevrons-up-down.svg'); */
+  background-image: var(--img);
+}
+
+.catalog__menu_sort_price_btn[data-sort='default'] .catalog__menu-img{ 
+    --img: url('/img/chevrons-up-down.svg'); 
+}
+
+.catalog__menu_sort_price_btn[data-sort='increase'] .catalog__menu-img{
+    --img: url('/img/chevron-up.svg');
+}
+
+.catalog__menu_sort_price_btn[data-sort='decrease'] .catalog__menu-img{
+    --img: url('/img/chevron-down.svg');
+}
+
+.catalog__menu_sort_rating_btn[data-sort='default'] .catalog__menu-img{ 
+    --img: url('/img/chevrons-up-down.svg'); 
+}
+
+.catalog__menu_sort_rating_btn[data-sort='increase'] .catalog__menu-img{
+    --img: url('/img/chevron-up.svg');
+}
+
+.catalog__menu_sort_rating_btn[data-sort='decrease'] .catalog__menu-img{
+    --img: url('/img/chevron-down.svg');
+}
+
 body {
     /* display: flex;
     flex-direction: column;
@@ -511,13 +546,13 @@ div.burger__menu{
     cursor: pointer;
 }
 
-.catalog__menu-img{
+/* .catalog__menu-img{
     width: clamp(14px, 2vw, 20px);
     object-fit: contain;
     height: auto;
     margin: 0 10px;
 
-}
+} */
 
 .catalog__list{
     z-index: 999;

@@ -53,38 +53,16 @@ async function sortPrice(button, sortKey, resetCategory, resetSearch, getProduct
     // const categoriStorage = localStorage.getItem('savedCategory')
     button.dataset['sort'] = 
         directionSort === 'default' ? 'increase' : 
-        directionSort === 'increase' ? 'decrease' : 
-            'default'
-    const sortedToPrice = directionSort !== 'default' 
-        ? products.toSorted((a, b) => directionSort === 'decrease' 
-            ? a[sortKey] - b[sortKey] 
-            : b[sortKey] - a[sortKey])
+        directionSort === 'increase' ? 'decrease' : 'default'
+    const sortedToPrice = button.dataset['sort'] !== 'default' 
+        ? products.toSorted((a, b) => button.dataset['sort'] === 'decrease' 
+            ? b[sortKey] - a[sortKey]
+            : a[sortKey] - b[sortKey])
         : products
     const contenerProductCard = document.querySelector('.products')
     contenerProductCard.innerHTML = ''
     sortedToPrice.forEach((item) => renderProductCard(item, basketProductsPush))
 }
-
-// // функция сортировки продукта по цене
-// async function sortPrice(button, sortKey, resetCategory, resetSearch, getProducts, renderProductCard, basketProductsPush) {
-//     resetCategory(getProducts, renderProductCard, basketProductsPush)
-//     resetSearch(getProducts, renderProductCard, basketProductsPush)
-//     const directionSort = button.dataset['sort']
-//     let products = await getProducts()
-//     // const categoriStorage = localStorage.getItem('savedCategory')
-//     button.dataset['sort'] = 
-//         directionSort === 'default' ? 'increase' : 
-//         directionSort === 'increase' ? 'decrease' : 
-//             'default'
-//     const sortedToPrice = directionSort !== 'default' 
-//         ? products.toSorted((a, b) => directionSort === 'decrease' 
-//             ? a[sortKey] - b[sortKey] 
-//             : b[sortKey] - a[sortKey])
-//         : products
-//     const contenerProductCard = document.querySelector('.products')
-//     contenerProductCard.innerHTML = ''
-//     sortedToPrice.forEach((item) => renderProductCard(item, basketProductsPush))
-// }
 
 // точка входа — получает список товаров и рендерит карточки каталога
 async function init() {
