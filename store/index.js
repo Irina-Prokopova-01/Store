@@ -3,7 +3,7 @@ import { openOrder, closeOrder, handleSubmitOrder } from "./order.js";
 import { renderCategories, heandelAcceptCategori, initCategory, resetCategory } from "./categories.js";
 import { renderProductCard } from "./product.js";
 import { basketProductsPush, renderBasketProduct } from "./basket.js";
-import { initSearch, searchMessage, resetSearch } from "./search.js";
+import { initSearch, searchMessage, resetSearch, searchFilterProducts } from "./search.js";
 
 
 
@@ -41,30 +41,50 @@ function getUser() {
     return user
 }
 
-// функция сортировки продукта по рейтингу
-function sortRating() {
-    const products = getProducts()
-    sortRevers = sortRevers === 'increase' 
-        ? 'decrease' 
-            : 'increase'
-    let sortedToRating = products.toSorted((a, b) => sortRevers === 'decrease'
-        ? a.rating - b.rating 
-            : b.rating - a.rating
-        )
-    console.log(sortedToRating)
+// функция сортировки продукта по цене
+async function sortPrice(button, sortKey, resetCategory, resetSearch, getProducts, renderProductCard, basketProductsPush) {
+    resetCategory(getProducts, renderProductCard, basketProductsPush)
+    const directionSort = button.dataset['sort']
+    let products = await getProducts()
+    const searchStorage = localStorage.getItem('searchValue')
+    if(searchStorage) {
+       products = searchFilterProducts(products, searchStorage)
+    }
+    // const categoriStorage = localStorage.getItem('savedCategory')
+    button.dataset['sort'] = 
+        directionSort === 'default' ? 'increase' : 
+        directionSort === 'increase' ? 'decrease' : 
+            'default'
+    const sortedToPrice = directionSort !== 'default' 
+        ? products.toSorted((a, b) => directionSort === 'decrease' 
+            ? a[sortKey] - b[sortKey] 
+            : b[sortKey] - a[sortKey])
+        : products
+    const contenerProductCard = document.querySelector('.products')
+    contenerProductCard.innerHTML = ''
+    sortedToPrice.forEach((item) => renderProductCard(item, basketProductsPush))
 }
 
-// функция сортировки продукта по цене
-function sortPrice() {
-    const products = getProducts()
-    sortRevers = sortRevers ===  'increase'
-        ? 'decrease' 
-            : 'increase'
-    let sortedToRating = products.toSorted((a, b) => sortRevers === 'decrease' 
-        ? a.price - b.price 
-            : b.price - a.price)
-    console.log(sortedToRating)
-}
+// // функция сортировки продукта по цене
+// async function sortPrice(button, sortKey, resetCategory, resetSearch, getProducts, renderProductCard, basketProductsPush) {
+//     resetCategory(getProducts, renderProductCard, basketProductsPush)
+//     resetSearch(getProducts, renderProductCard, basketProductsPush)
+//     const directionSort = button.dataset['sort']
+//     let products = await getProducts()
+//     // const categoriStorage = localStorage.getItem('savedCategory')
+//     button.dataset['sort'] = 
+//         directionSort === 'default' ? 'increase' : 
+//         directionSort === 'increase' ? 'decrease' : 
+//             'default'
+//     const sortedToPrice = directionSort !== 'default' 
+//         ? products.toSorted((a, b) => directionSort === 'decrease' 
+//             ? a[sortKey] - b[sortKey] 
+//             : b[sortKey] - a[sortKey])
+//         : products
+//     const contenerProductCard = document.querySelector('.products')
+//     contenerProductCard.innerHTML = ''
+//     sortedToPrice.forEach((item) => renderProductCard(item, basketProductsPush))
+// }
 
 // точка входа — получает список товаров и рендерит карточки каталога
 async function init() {
@@ -74,12 +94,15 @@ async function init() {
     const categories = await getAllCategories()
     initCategory(categories, getProducts, renderProductCard, user, basketProductsPush, resetSearch)
     initSearch(getProducts, renderProductCard, basketProductsPush, user, resetCategory)
-    sortRating()
 }
 
 // глобальные обработчики
-btnCatalogMenuSortRating.addEventListener('click', sortRating)
-btnCatalogMenuSortPrice.addEventListener('click', sortPrice)
+btnCatalogMenuSortRating.addEventListener('click', () => {
+    sortPrice(btnCatalogMenuSortRating, 'rating', resetCategory, resetSearch, getProducts, renderProductCard, basketProductsPush)
+})
+btnCatalogMenuSortPrice.addEventListener('click', () => {
+    sortPrice(btnCatalogMenuSortPrice, 'price', resetCategory, resetSearch, getProducts, renderProductCard, basketProductsPush)
+})
 
 btnBasketOrder.addEventListener('click', openOrder)
 

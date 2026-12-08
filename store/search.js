@@ -6,6 +6,9 @@ const contenerProductCard = document.querySelector('.products')
 const btnSearchDelete = document.querySelector('.search__product__delete_btn')
 const searchBtn = document.querySelector('.search__btn')
 
+export function searchFilterProducts(products, str) {
+    return products.filter(product => product.name.toLowerCase().includes(str.toLowerCase().trim()))
+}
 
 // Фильтрует продукты по введённому тексту и показывает подсказки в выпадающем контейнере
 export function searchMessage(inputText, getProducts, renderProductCard, basketProductsPush, user) {
@@ -96,6 +99,11 @@ export function initSearch (getProducts, renderProductCard, basketProductsPush, 
         const value = event.target.value
         searchMessage(value, getProducts, renderProductCard, basketProductsPush, user) 
         resetCategory(getProducts, renderProductCard, basketProductsPush)
+    })
+    
+    inputSearch.addEventListener('keydown', (e) => {
+        console.log(e.key)
+
     })
     
     if(user) {
