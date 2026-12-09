@@ -57,14 +57,15 @@ async function sortPrice(button, sortKey, resetCategory, resetSearch, getProduct
     const subCategoryStorage = localStorage.getItem('savedSubCategory')
     const subSubCategoryStorage = localStorage.getItem('savedSubSubCategory')
 
-    if(categoryStorage) {
+    //  сортировка выбранных категорий и подкатегорий и под-подктегорий
+    if(subSubCategoryStorage) {
+        products = categoryFilterProducts(products, subSubCategoryStorage)  
+    }
+    else if(subCategoryStorage) {
+        products = categoryFilterProducts(products, subCategoryStorage)  
+    }
+    else if(categoryStorage) {
         products = categoryFilterProducts(products, categoryStorage)
-            if(subCategoryStorage) {
-                products = categoryFilterProducts(products, subCategoryStorage)  
-            }
-                if(subSubCategoryStorage) {
-                    products = categoryFilterProducts(products, subSubCategoryStorage)  
-                }
     }
 
     button.dataset['sort'] = 

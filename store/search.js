@@ -28,14 +28,16 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
 
         // Функция - обработчик клика по подсказке
         function handleFilter (text) {
-            
+            console.log(`как выглядит text в handleFilter ${text}`)
             inputSearch.value = text
             searchMessage(text, getProducts, renderProductCard, basketProductsPush)
             contenerProductCard.innerHTML = ''
             const currentText = text.trim()
             openSearchHelp(false)
             filteredProducts
-                .filter(product => product.name.toLowerCase().includes(currentText.toLowerCase))
+                   .filter(product => product.name.includes(currentText))
+
+                // .filter(product => product.name.toLowerCase().includes(currentText.toLowerCase))
                 .forEach((product) => renderProductCard(product, basketProductsPush))
             localStorage.setItem('searchValue', text)
         }
@@ -47,9 +49,7 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
             filteredProducts
                 .forEach((product) => renderProductCard(product, basketProductsPush))
             localStorage.setItem('searchValue', inputText)
-        }
-
-        
+        }  
         
         
         if(filteredProducts.length === 0) {
@@ -62,6 +62,9 @@ export function searchMessage(inputText, getProducts, renderProductCard, basketP
                 clone.textContent = text
                 searchContainer.append(clone)                
                 clone.addEventListener('click',() => handleFilter(text))
+
+                // const items = searchContainer.querySelectorAll('.search__message-text')
+                // console.log('items[0]:', items[0].textContent)
             })
         }                      
         
@@ -89,36 +92,37 @@ export async function resetSearch (getProducts, renderProductCard, basketProduct
     products.forEach(product => renderProductCard(product, basketProductsPush))
 }
 
-//  функция инициализирует все обработчики поиска
-export function initSearch (getProducts, renderProductCard, basketProductsPush, user, resetCategory) {
-    
-    // Слушатель для формы поиска
-    inputSearch.addEventListener('input', (event) => {
-        event.preventDefault()
-        openSearchHelp(true)
-        const value = event.target.value
-        searchMessage(value, getProducts, renderProductCard, basketProductsPush, user) 
-        resetCategory(getProducts, renderProductCard, basketProductsPush)
-    })
-    
-    inputSearch.addEventListener('keydown', (e) => {
-        console.log(e.key)
+function sortArrow(direction) {
+    const items = searchContainer.querySelectorAll('.search__message-text')
+    if(!items.length) return
 
-    })
-    
-    if(user) {
-        const text = localStorage.getItem('searchValue')
-        
-        searchMessage(text, getProducts, renderProductCard, basketProductsPush, user)
+    const current = searchContainer.querySelector('.search__message-text.active')
+
+    let next
+
+    if(!current) {
+        next = direction === 'down' ? items[0] : items[items.length - 1]
+    } else {
+        next = direction === 'down'
+        ? current.nextElementSibling || items[0]
+        : current.previousElementSibling || items[items.length - 1]
     }
-   
+    items.forEach(el => el.classList.remove('active'))
+    // console.log(`что такое ${next}`)
+    console.log(next.textContent)
+    next.classList.add('active')
+    next.scrollIntoView({ block: 'nearest'})
+}
 
-     searchBtn.addEventListener('click', (event) => {
-        event.preventDefault()
+function chooseInputStr(getProducts, renderProductCard, basketProductsPush) {
+    console.log('getProducts result:', getProducts())
         const value = inputSearch.value.trim()
+        console.log('1. value =', value)
+        if (!value) { console.log('EXIT: empty'); return }
         if (!value) return
 
         const products = getProducts()
+        console.log('2. products.length =', products?.length, 'sample =', products?.[0])
         const productFilter = products.filter(p =>
             p.name
                 .toLowerCase()
@@ -130,14 +134,67 @@ export function initSearch (getProducts, renderProductCard, basketProductsPush, 
             .trim()
             .includes(value.toLowerCase())
         )
+        console.log('3. productFilter.length =', productFilter.length) 
 
         contenerProductCard.innerHTML = ''
+        console.log('4. container cleared...') 
         openSearchHelp(false)
             if (productFilter.length === 0) {
                 searchContainer.textContent = 'ничего не найдено'
         } else {
             productFilter.forEach(product => renderProductCard(product, basketProductsPush))
+            console.log('5. rendered, children =', contenerProductCard.children.length)
         }
+}
+
+//  функция инициализирует все обработчики поиска
+export function initSearch (getProducts, renderProductCard, basketProductsPush, user, resetCategory) {
+    
+    // Слушатель для формы поиска
+    inputSearch.addEventListener('input', (event) => {
+        event.preventDefault()
+        openSearchHelp(true)
+        const value = event.target.value
+        console.log(value)
+        searchMessage(value, getProducts, renderProductCard, basketProductsPush, user) 
+        resetCategory(getProducts, renderProductCard, basketProductsPush)
+    })
+    
+    inputSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { 
+            e.preventDefault()
+            sortArrow('down')
+            return 
+        }
+        if (e.key === 'ArrowUp') { 
+            e.preventDefault()
+            sortArrow('up') 
+            return 
+        }
+
+        if (e.key === 'Enter') {
+            e.preventDefault()
+
+            const active = searchContainer.querySelector('.search__message-text.active')
+            if (active) {
+                active.click()
+                active.classList.remove('active')
+            } else {
+                chooseInputStr(getProducts, renderProductCard, basketProductsPush)
+            }
+        }
+    })
+    
+    if(user) {
+        const text = localStorage.getItem('searchValue')
+        
+        searchMessage(text, getProducts, renderProductCard, basketProductsPush, user)
+    }
+   
+
+     searchBtn.addEventListener('click', (event) => {
+        event.preventDefault()
+        chooseInputStr(getProducts, renderProductCard, basketProductsPush)
     })
 
     btnSearchDelete.addEventListener('click', (event) => {

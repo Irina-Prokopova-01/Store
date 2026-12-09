@@ -25,6 +25,10 @@ a {
     color: inherit;
 }
 
+.search__message-text.active {
+    background: #e8f0ff;
+}
+
 .catalog__menu-img {
   display: inline-block;
   width: 16px;
