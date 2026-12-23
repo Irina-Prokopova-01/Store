@@ -1,3 +1,4 @@
+import { api } from "./api.js"
 
 const registrationForm = document.querySelector('.registration__form')
 const phone = document.querySelector(`input[name="phone"]`)
@@ -86,7 +87,7 @@ function openValidationMessage(errors) {
     }
 }
 
-function registrationFormInput(event) {
+async function registrationFormInput(event) {
     event.preventDefault()
     const body = {}
     // console.log(event)
@@ -106,7 +107,15 @@ function registrationFormInput(event) {
         openValidationMessage(validationMessage)
         
     }else {
-        window.location.href = './login.html'
+        const res = await api.register(body)
+        console.log(res)
+        if (res.status === 201) {
+            window.location.href = './login.html'
+        }
+        else if (res.status === 400){
+            const response = await res.json()
+            console.log(response)
+        }
     }
 }
 

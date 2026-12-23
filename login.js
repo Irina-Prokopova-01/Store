@@ -62,7 +62,7 @@ function loginFormInput(event){
     const body = {}
     const inputs = event.target.querySelectorAll('.login__input')
     inputs.forEach(input => {
-        console.log(input)
+        // console.log(input)
         body[input.name] = input.value
     });
     console.log(body)
@@ -70,8 +70,8 @@ function loginFormInput(event){
 
     errors.login = validationLogin(body)
     errors.password = validationPassword(body)
-    console.log(body)
-    console.log(errors)
+    // console.log(body)
+    // console.log(errors)
 
     openValidationMessageLoginPassword (errors)
 
