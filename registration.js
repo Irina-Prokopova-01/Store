@@ -113,7 +113,7 @@ async function registrationFormInput(event) {
         const res = await api.register(body)
         console.log(res)
         if (res.status === 201) {
-            // window.location.href = './login.html'
+            window.location.href = './login.html'
         }
         else if (res.status === 400){
             const response = await res.json()
