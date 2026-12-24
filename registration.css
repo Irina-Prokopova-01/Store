@@ -66,6 +66,7 @@
     padding: 5px;
     border-radius: 8px;
     cursor: pointer;
+    width: 100%;
 }
 
 .error_message {
@@ -73,6 +74,7 @@
     display: none;
     flex-direction: column;
     bottom: 0;
+    align-items: center;
 }
 
 .error_message_text{

@@ -2,18 +2,19 @@ import { api } from "./api.js"
 
 const registrationForm = document.querySelector('.registration__form')
 const phone = document.querySelector(`input[name="phone"]`)
-const surnameForm = document.querySelector(`input[name="surname"]`)
-const nameForm = document.querySelector(`input[name="name"]`)
+const surnameForm = document.querySelector(`input[name="lastName"]`)
+const nameForm = document.querySelector(`input[name="firstName"]`)
 const templateErrorMessage = document.querySelector('.template__error_message')
 const errorMessage = document.querySelector('.error_message')
+const button = document.querySelector('.form__button')
 
 
 const phoneRegExp = /^\+7\d{10}$/
 
 
 const validationBody = {
-        name: {regExp: /^[A-Za-zА-Яа-я]+$/, message: 'Ошибка валидации: Имя'},
-        surname: {regExp: /^[A-Za-zА-Яа-я]+$/, message: 'Ошибка валидации: Фамилия'},
+        firstName: {regExp: /^[A-Za-zА-Яа-я]+$/, message: 'Ошибка валидации: Имя'},
+        lastName: {regExp: /^[A-Za-zА-Яа-я]+$/, message: 'Ошибка валидации: Фамилия'},
         email: {regExp: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, message: 'Ошибка валидации: Email'},
         phone: {regExp: /^\+7\d{10}$/, message: 'Ошибка валидации: Номера телефона'},
         password: {regExp: /^(?=.*[A-Za-zА-Яа-я])(?=.*\d)\S{8,64}$/, message: 'Ошибка валидации: Пароль должен содержать есть хотя бы одну букву (лат. или рус.), хотя бы одну цифру и быть не менее 8 символов'},
@@ -64,8 +65,7 @@ function validation(body) {
         }
         if (body.password !== body.confirmpassword) {
             errors.confirmpassword = 'Пароли не совпадают'
-        }
-
+        } 
     }
     // console.log(errors)
     return errors
@@ -92,7 +92,9 @@ async function registrationFormInput(event) {
     const body = {}
     // console.log(event)
     const inputs = event.target.querySelectorAll('.login__input')
-    inputs.forEach(input => {     
+ 
+    console.log(inputs[0].value)
+    inputs.forEach(input => {   
         let value = input.value.trim() 
         if (input.name === 'phone') {
             value = normalizePhone(value) 
@@ -100,24 +102,49 @@ async function registrationFormInput(event) {
         }
         body[input.name] = value
     });
-    // console.log(body)
+    console.log(body)
     const validationMessage = validation(body)
+    openValidationMessage(validationMessage)
     console.log(validationMessage)
     if(Object.keys(validationMessage).length !== 0){
-        openValidationMessage(validationMessage)
+        return
         
     }else {
         const res = await api.register(body)
         console.log(res)
         if (res.status === 201) {
-            window.location.href = './login.html'
+            // window.location.href = './login.html'
         }
         else if (res.status === 400){
             const response = await res.json()
+            const inputContainer = button.closest('div')
+            const clone = templateErrorMessage.content.cloneNode(true).querySelector('.error_message')
+            clone.querySelector('.error_message_text').textContent = response.message
+            inputContainer.append(clone)
+            clone.classList.add('error_message-open')
+
             console.log(response)
         }
     }
+
 }
+
+// surnameForm.addEventListener('input', (event) => {
+//     event.preventDefault()
+//     const inputFormRegistration = event.target.value
+//     console.log(`[${event.target.name} and ${inputFormRegistration}]`)
+//     if (inputFormRegistration) {  
+//         const body = event.target.name
+//         const bodyName = validation(body)
+//         console.log(body)
+//         console.log(bodyName)
+//         const validationMessage = validation(bodyName)
+//         console.log(validationMessage)
+
+
+//     }
+    
+// })
 
 
 registrationForm.addEventListener('submit', registrationFormInput)
